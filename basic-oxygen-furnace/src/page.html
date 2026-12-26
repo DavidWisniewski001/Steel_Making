@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside the oxygen furnace</title>
+<meta name="claude:search" content="Interactive lesson on basic oxygen steelmaking (BOF, BOS, LD converter). Learners run one heat in an isometric cutaway steel shop, then change seven worked problems: hot metal pre-treatment, oxygen blow, charge and heat balance, scrap and freezing, last carbon, phosphorus and sulfur in slag, aluminium heating. Sliders, live equations, predictions and quizzes on steel grey and hot red.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--card:light-dark(#fff,#1f2428);--ink:light-dark(#14181b,#e8edf1);--soft:light-dark(#46525b,#aab5be);--rule:light-dark(#aab4bc,#3d474f);--hot:light-dark(#b02a0c,#ff8158);--onhot:light-dark(#fff,#16191c);--mark:light-dark(#0f5aad,#7ab8f5);--body:Barlow,"Segoe UI",sans-serif;--head:"Barlow Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(40px,6vw,60px)}h2{font-size:clamp(32px,4.4vw,44px)}h3{font-size:24px}
+p{margin:0 0 .8em;max-width:68ch}a{color:var(--hot)}sub,sup{line-height:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}.scroll{overflow-x:auto}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/*ISO*/
+.mark{stroke:var(--mark)}.lab text,.tag{font:600 14px var(--body)}
+@media(max-width:600px){.lab text,.tag{font-size:21px}}
+</style></head><body class="iso">
+<style>
+nav{position:sticky;top:0;z-index:5;background:light-dark(#14181b,#0c0e10);color:#fff}
+nav .scroll{display:flex;gap:4px}nav a{color:#fff;text-decoration:none;flex:none;padding:12px 11px;font-weight:500;font-size:15px}nav a:hover{background:#ffffff22}
+.top{padding:36px 0 20px}.top .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start}
+.top h1{margin-bottom:14px}.panel{background:var(--card);padding:20px 22px}
+.fig{background:var(--card);padding:8px}
+#stage b{font:600 28px/1.1 var(--head);display:block;margin-bottom:6px}#stage p{min-height:7.6em;margin:0}
+.clock{font:600 22px var(--head);font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600}.btn:hover{background:light-dark(#14181b14,#ffffff1c)}
+.btn.main{background:var(--hot);border-color:var(--hot);color:var(--onhot)}.btn[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--hot);display:block}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.steps button{min-height:44px;padding:4px 11px;border:1px solid var(--rule);background:none;cursor:pointer;font-size:15px}.steps button[aria-current=step]{background:var(--ink);color:var(--card)}
+@media(max-width:860px){.top .grid,.bench,.learn{grid-template-columns:minmax(0,1fr)!important}.top .fig{order:0}#stage p{min-height:0}}
+</style>
+<nav aria-label="Lesson sections"><div class="wrap scroll" id="nav"></div></nav>
+<header class="top" id="heat"><div class="wrap grid">
+<div><h1>Inside the oxygen furnace</h1>
+<p>Blow oxygen through 4.5% carbon iron and in under 20 minutes it is steel, about 300 °C hotter, with no fuel burned. Run one heat below, then work seven problems that explain it.</p>
+<div class="panel" id="stage"><div class="row" style="justify-content:space-between"><span class="clock" id="clock"></span><button class="btn main" id="play">Run the heat</button></div>
+<input type="range" id="time" min="0" max="45" step="0.1" value="8" aria-label="Minutes into the heat">
+<div aria-live="polite"><b id="sname"></b><p id="stext"></p></div><div class="steps" id="slist"></div></div></div>
+<div class="fig" id="f1"></div>
+</div><div class="wrap"><p style="margin-top:14px;font-size:15px">Drawn to one scale, except the slag, which is thickened so you can see it. The 45-minute timetable is an example inside the 40 to 50 minutes a real heat takes. The <a href="https://www.ispatguru.com/understanding-steel-making-operations-in-basic-oxygen-furnace/">Ispat Guru article</a> describes this sequence.</p></div></header>
+<main id="main"></main>
+<style>
+.prob{padding:44px 0 52px;border-top:2px solid var(--ink)}.ref{color:var(--soft);font-size:15px;margin:6px 0 16px}
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;list-style:none;padding:0;margin:14px 0 0}.route li{background:var(--card);padding:10px 14px;font-weight:500}.route [aria-current]{background:var(--ink);color:var(--card)}
+.predict{margin:20px 0 24px}.predict>p,.quiz>p{font-weight:600;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;min-height:44px;padding:9px 14px;margin:0 0 6px;border:1.5px solid var(--rule);background:var(--card);cursor:pointer}.opt:hover{border-color:var(--ink)}.opt[data-r=y]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.opt[data-r=n]{color:var(--soft);text-decoration:line-through}
+.predict .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}.predict .opt{margin:0}
+.fb{margin:10px 0 0;min-height:1.5em}
+.bench{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2px;background:var(--rule);border:0}.bench>*{background:var(--card)}
+.ctl{padding:20px 22px}.ctl label,.lbl{display:flex;justify-content:space-between;gap:12px;font-weight:500;margin-top:10px}.ctl output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.ctl label:first-child{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:0;margin-top:4px}.seg button{flex:1 1 auto;min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);margin-right:-1.5px;background:none;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:6px 0;border-bottom:1px solid var(--rule);text-align:right;font-weight:400}td:first-child,th:first-child{text-align:left;padding-right:10px}th{color:var(--soft);font-size:15px}.outs{margin-top:16px}.outs td:nth-child(2){font-weight:600;white-space:nowrap}.outs td:nth-child(3){color:var(--mark);width:5.6em}
+.left{display:flex;flex-direction:column}.left .fig{order:0}.cause{padding:14px 22px;margin:0;max-width:none;font-weight:500;min-height:6.2em;border-top:2px solid var(--rule)}
+.left .note{margin:0;border-top:2px solid var(--rule)}.plot{border-top:2px solid var(--rule);padding:14px 18px 8px}.ctl .plot{margin:18px -4px 0;padding:14px 0 0}.plot svg{display:block;width:100%;height:280px}.plot text{fill:var(--ink);font:500 14px var(--body)}.plot h3{font-size:20px;margin-bottom:4px}
+.learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:30px}.learn h3{margin-bottom:10px}.eq{font:500 19px/1.5 var(--body);background:var(--card);padding:12px 16px;margin:0 0 12px;overflow-x:auto}
+ol.work{margin:0;padding-left:1.3em}ol.work li{margin-bottom:.55em;font-variant-numeric:tabular-nums}ol.work b{color:var(--hot);font-weight:600}
+.quiz{margin-top:28px;max-width:760px}dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 1em}dt{font-weight:600}dd{margin:0}
+.note{background:var(--card);padding:18px 22px;margin-top:24px}.note p:last-child{margin:0}
+footer{background:light-dark(#14181b,#0c0e10);color:#fff;padding:44px 0 56px}footer a{color:#ff9a78}footer h2{margin-bottom:16px}footer h3{margin:26px 0 8px}footer li{margin-bottom:.6em;max-width:75ch}footer p{max-width:75ch}
+@media(max-width:860px){.top .grid{gap:0!important}.top .grid>div:first-child,.left{display:contents}.top h1{order:1}.top .grid>div>p{order:2}.top .fig{order:3}#stage{order:4}.fig{position:sticky;top:47px;z-index:2;border-bottom:2px solid var(--rule)}.fig svg{max-height:42vh}.bench{background:none}.cause{border-top:0;min-height:0}.left>*{background:var(--card)}.left .plot{order:3}.left .note{order:4}}
+</style>
+<footer id="notes"><div class="wrap">
+<h2>One heat, in eight ideas</h2>
+<ul><li>Sulfur, and any excess silicon, are cheapest to remove before the converter. Every step costs heat.</li><li>Oxygen takes silicon first, then carbon, then iron.</li><li>Lance height decides how much iron oxide, and so how much foam, sits on the metal.</li><li>Mass and heat balance together fix the charge. Scrap is the coolant that absorbs the surplus heat.</li><li>As carbon burns out the metal's freezing point climbs, so the bath has to keep getting hotter to stay liquid.</li><li>The last hundredths of a percent of carbon cost the most oxygen and iron.</li><li>Phosphorus leaves in a cool, limy slag. Sulfur mostly stays.</li><li>If the steel is still too cold, aluminium can reheat it, best with fresh oxygen gas.</li></ul>
+<p>The natural next topic is the ladle: deoxidation, alloying and desulfurization after tapping.</p>
+<h3>Where this lesson departs from the guide</h3>
+<ul>
+<li><strong>Oxygen row, Table 10-3 (p. 28).</strong> The hot metal and slag terms are printed with plus signs. Equation 10-5 needs them negative, and the guide's own answer only fits that way.</li>
+<li><strong>Charge answer (p. 28–29).</strong> The printed masses satisfy the iron, oxygen, gas and slag rows but leave about 115 MJ per tonne unabsorbed in the heat row. Solving the same six equations gives 820 kg of hot metal and 232 kg of scrap, not 885 and 172. This lesson uses the solved values.</li>
+<li><strong>Carbon heating (p. 7).</strong> 13 MJ per tonne is matched to 1.4 °C. With the guide's own heat capacity, about 0.9 MJ per tonne per °C, it is 14 °C. The silicon figure is low by the same factor.</li>
+<li><strong>Last-carbon formula (p. 8).</strong> It is labelled in percent. Burning 1 kg of carbon takes about 0.93 m³ of oxygen, so its 0.98 only makes sense per 0.1% (1 kg per tonne). It is used that way here.</li>
+<li><strong>Two reactions (p. 15).</strong> Equation 8-4 should give CO, not SiO₂. Equation 8-8 needs 5/2 O₂, not 2/5.</li></ul>
+<h3>Sources</h3>
+<ul><li>World Steel Association, <em>Basic Oxygen Steelmaking Simulation User Guide</em>, version 2.00. Problems, data and page numbers come from here.</li><li><a href="https://www.ispatguru.com/understanding-steel-making-operations-in-basic-oxygen-furnace/">Ispat Guru, Understanding steel making operations in basic oxygen furnace</a>. Vessel, sequence and slag practice.</li><li><a href="https://www.ispatguru.com/pre-treatment-of-hot-metal/">Ispat Guru, Pre-treatment of hot metal</a>. Silicon, sulfur and phosphorus removal, heat effects and relative costs.</li><li><a href="https://www.jfe-21st-cf.or.jp/chapter_2/2e_1.html">JFE 21st Century Foundation, Hot metal pretreatment</a>. The split refining route, where each step is done, and the treatment agents.</li><li><a href="https://www.totalmateria.com/en-us/articles/the-oxygen-steelmaking-process/">Total Materia, The oxygen steelmaking process</a>. Sulfur equation and phosphorus conditions.</li></ul>
+<h3>For learning only</h3>
+<p>These are simplified models, not operating instructions. Real converters can slop, spark and throw metal. Heats are run by trained crews under plant procedures.</p>
+</div></footer>
+<script>{
+/*JS*/
+}</script></body></html>

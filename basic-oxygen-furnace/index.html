@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Drawing kit: MIT License, see THIRD_PARTY.md in the repository. -->
+<title>Inside the oxygen furnace</title>
+<meta name="claude:search" content="Interactive lesson on basic oxygen steelmaking (BOF, BOS, LD converter). Learners run one heat in an isometric cutaway steel shop, then change seven worked problems: hot metal pre-treatment, oxygen blow, charge and heat balance, scrap and freezing, last carbon, phosphorus and sulfur in slag, aluminium heating. Sliders, live equations, predictions and quizzes on steel grey and hot red.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--card:light-dark(#fff,#1f2428);--ink:light-dark(#14181b,#e8edf1);--soft:light-dark(#46525b,#aab5be);--rule:light-dark(#aab4bc,#3d474f);--hot:light-dark(#b02a0c,#ff8158);--onhot:light-dark(#fff,#16191c);--mark:light-dark(#0f5aad,#7ab8f5);--body:Barlow,"Segoe UI",sans-serif;--head:"Barlow Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(40px,6vw,60px)}h2{font-size:clamp(32px,4.4vw,44px)}h3{font-size:24px}
+p{margin:0 0 .8em;max-width:68ch}a{color:var(--hot)}sub,sup{line-height:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}.scroll{overflow-x:auto}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.iso{--anatomy-page:light-dark(#d5dbe0,#16191c);--anatomy-card:light-dark(#fff,#1f2428);--anatomy-paper:light-dark(#fff,#1f2428);--anatomy-face:light-dark(#fff,#2a3035);--anatomy-top:light-dark(#f7f9fa,#39424a);--anatomy-shade-0:light-dark(#b9c2c9,#1d2226);--anatomy-shade-1:light-dark(#cbd3d9,#252b30);--anatomy-shade-2:light-dark(#dce2e6,#2d343a);--anatomy-shade-3:light-dark(#eaeef1,#343c43);--anatomy-lit-top:light-dark(#fff,#4a545d);--anatomy-lit-shade:light-dark(#e6ebee,#3a434b);--anatomy-hi:light-dark(#1d2226,#dfe5ea);--anatomy-mid:light-dark(#66727b,#94a0aa);--anatomy-lo:light-dark(#98a3ab,#66727b);--anatomy-faint:light-dark(#bac3ca,#49535b);--anatomy-lit:light-dark(#000,#fff);--anatomy-halo:light-dark(#5b6a75,#000);--anatomy-halo-opacity:.3;--anatomy-dot:light-dark(#1d2226,#dfe5ea);--anatomy-text:inherit;--anatomy-strong:inherit;--anatomy-muted:inherit}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+
+.iso-svg{overflow:hidden}
+.cav{fill:light-dark(#4a4f54,#101315)}.wall[data-b="0"]{fill:light-dark(#4f5459,#14181a)}.wall[data-b="1"]{fill:light-dark(#5d6369,#1a1f22)}.wall[data-b="2"]{fill:light-dark(#6c737a,#22282c)}.wall[data-b="3"]{fill:light-dark(#7d858c,#2b3237)}
+.course{fill:none;stroke:light-dark(#3a3f44,#3b444b);stroke-width:.6}
+.brick,.brick-top{fill:light-dark(#c9b7a8,#6d5f54);stroke:none}.brick-top{fill:light-dark(#ddcfc2,#83736a);stroke:var(--anatomy-mid);stroke-width:.6}
+.shell{fill:light-dark(#3b444b,#a9b4bd)}.ringcut{fill:light-dark(#8d98a1,#5b666f);stroke:var(--anatomy-hi);stroke-width:.7}.ringhole{fill:light-dark(#e6ebee,#1f2428);stroke:var(--anatomy-mid);stroke-width:.5}
+.taphole{fill:light-dark(#4a4f54,#101315);stroke:var(--anatomy-hi);stroke-width:.6}
+.steel{--c:#f4491f;--t:#ff8a4d;--e:#ffd9b8}.iron{--c:#d23a17;--t:#ee6a37;--e:#ffc09a}.slag{--c:#a8791c;--t:#cf9e35;--e:#f0d48a}.foam{--c:#c39a4a;--t:#dcb96e;--e:#f3e0ae}.solidmetal{--c:#7d858c;--t:#a1a9b0;--e:#dfe5ea}
+.liq{fill:var(--c)}.liq-top{fill:var(--t)}.liq-edge{fill:none;stroke:var(--e);stroke-width:1.2}.foam.liq,.foam.liq-top{opacity:.86}
+.stream{fill:var(--c)}.jet{fill:light-dark(#dfeaf2,#dfeaf2);opacity:.55}.dimple{fill:#ffd9b8;opacity:.9}.spark{fill:#ff8a4d}.puff{fill:light-dark(#7d858c,#94a0aa)}.lime{fill:#fff;stroke:#66727b;stroke-width:.6}.slagdrop{fill:#cf9e35}.coat{stroke:#cf9e35;stroke-width:3;stroke-linecap:round}.bub{fill:none;stroke:#f3e0ae;stroke-width:.9}.probe{fill:light-dark(#fff,#dfe5ea);stroke:#1d2226;stroke-width:.7}.pin{fill:var(--anatomy-face);stroke:var(--anatomy-hi);stroke-width:.8}
+.scrap>.iso-fill,.scrap .iso-shade{fill:light-dark(#9aa5ad,#77828b)}.scrap .iso-top{fill:light-dark(#c5ced4,#a5b0b9)}
+.copper .iso-shade,.copper .iso-top{fill:#c77a4a}
+.fluid .iso-shade,.fluid .iso-fill{fill:var(--c)}.fluid .iso-shade[data-shade="0"]{fill:color-mix(in srgb,var(--c),#000 22%)}.fluid .iso-shade[data-shade="1"]{fill:color-mix(in srgb,var(--c),#000 12%)}.fluid .iso-shade[data-shade="3"]{fill:color-mix(in srgb,var(--c),#fff 10%)}.fluid .iso-top{fill:var(--t)}.fluid .iso-line{stroke:color-mix(in srgb,var(--c),#000 35%)}
+.scrapfill{--c:#8b969e;--t:#b9c2c9}.limefill{--c:#dcd6c8;--t:#f4f0e6}.oxy{--c:#5f9fd0;--t:#9cc8ea}.gasfill{--c:#6d7a84;--t:#96a3ad}.cfill{--c:#3b444b;--t:#66727b}.fefill{--c:#f4491f;--t:#ff8a4d}
+.float .iso-shade,.float .iso-top{fill:light-dark(#fff,#dfe5ea)}
+.mark{fill:none;stroke:#1267c4;stroke-width:1.8}
+.pdot{fill:#0d5bb8;stroke:#fff;stroke-width:1}.sdot{fill:none;stroke:#fff;stroke-width:1.8;paint-order:stroke}
+.lab-line{stroke:var(--anatomy-hi);stroke-width:.8;fill:none}.lab circle{fill:var(--anatomy-hi)}.lab text,.tag{fill:var(--anatomy-hi);font:600 14px var(--body,sans-serif)}
+.sidot{fill:#14181b;stroke:#fff;stroke-width:1}.scale{fill:#5d6369;stroke:#fff;stroke-width:.5}.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin-top:10px}.bars i{display:block;height:18px;background:var(--ink)}.bars i.best{background:var(--hot)}.bars b{font-weight:600}
+
+.mark{stroke:var(--mark)}.lab text,.tag{font:600 14px var(--body)}
+@media(max-width:600px){.lab text,.tag{font-size:21px}}
+</style></head><body class="iso">
+<style>
+nav{position:sticky;top:0;z-index:5;background:light-dark(#14181b,#0c0e10);color:#fff}
+nav .scroll{display:flex;gap:4px}nav a{color:#fff;text-decoration:none;flex:none;padding:12px 11px;font-weight:500;font-size:15px}nav a:hover{background:#ffffff22}
+.top{padding:36px 0 20px}.top .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start}
+.top h1{margin-bottom:14px}.panel{background:var(--card);padding:20px 22px}
+.fig{background:var(--card);padding:8px}
+#stage b{font:600 28px/1.1 var(--head);display:block;margin-bottom:6px}#stage p{min-height:7.6em;margin:0}
+.clock{font:600 22px var(--head);font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600}.btn:hover{background:light-dark(#14181b14,#ffffff1c)}
+.btn.main{background:var(--hot);border-color:var(--hot);color:var(--onhot)}.btn[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--hot);display:block}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.steps button{min-height:44px;padding:4px 11px;border:1px solid var(--rule);background:none;cursor:pointer;font-size:15px}.steps button[aria-current=step]{background:var(--ink);color:var(--card)}
+@media(max-width:860px){.top .grid,.bench,.learn{grid-template-columns:minmax(0,1fr)!important}.top .fig{order:0}#stage p{min-height:0}}
+</style>
+<nav aria-label="Lesson sections"><div class="wrap scroll" id="nav"></div></nav>
+<header class="top" id="heat"><div class="wrap grid">
+<div><h1>Inside the oxygen furnace</h1>
+<p>Blow oxygen through 4.5% carbon iron and in under 20 minutes it is steel, about 300 °C hotter, with no fuel burned. Run one heat below, then work seven problems that explain it.</p>
+<div class="panel" id="stage"><div class="row" style="justify-content:space-between"><span class="clock" id="clock"></span><button class="btn main" id="play">Run the heat</button></div>
+<input type="range" id="time" min="0" max="45" step="0.1" value="8" aria-label="Minutes into the heat">
+<div aria-live="polite"><b id="sname"></b><p id="stext"></p></div><div class="steps" id="slist"></div></div></div>
+<div class="fig" id="f1"></div>
+</div><div class="wrap"><p style="margin-top:14px;font-size:15px">Drawn to one scale, except the slag, which is thickened so you can see it. The 45-minute timetable is an example inside the 40 to 50 minutes a real heat takes. The <a href="https://www.ispatguru.com/understanding-steel-making-operations-in-basic-oxygen-furnace/">Ispat Guru article</a> describes this sequence.</p></div></header>
+<main id="main"></main>
+<style>
+.prob{padding:44px 0 52px;border-top:2px solid var(--ink)}.ref{color:var(--soft);font-size:15px;margin:6px 0 16px}
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;list-style:none;padding:0;margin:14px 0 0}.route li{background:var(--card);padding:10px 14px;font-weight:500}.route [aria-current]{background:var(--ink);color:var(--card)}
+.predict{margin:20px 0 24px}.predict>p,.quiz>p{font-weight:600;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;min-height:44px;padding:9px 14px;margin:0 0 6px;border:1.5px solid var(--rule);background:var(--card);cursor:pointer}.opt:hover{border-color:var(--ink)}.opt[data-r=y]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.opt[data-r=n]{color:var(--soft);text-decoration:line-through}
+.predict .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}.predict .opt{margin:0}
+.fb{margin:10px 0 0;min-height:1.5em}
+.bench{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2px;background:var(--rule);border:0}.bench>*{background:var(--card)}
+.ctl{padding:20px 22px}.ctl label,.lbl{display:flex;justify-content:space-between;gap:12px;font-weight:500;margin-top:10px}.ctl output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.ctl label:first-child{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:0;margin-top:4px}.seg button{flex:1 1 auto;min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);margin-right:-1.5px;background:none;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:6px 0;border-bottom:1px solid var(--rule);text-align:right;font-weight:400}td:first-child,th:first-child{text-align:left;padding-right:10px}th{color:var(--soft);font-size:15px}.outs{margin-top:16px}.outs td:nth-child(2){font-weight:600;white-space:nowrap}.outs td:nth-child(3){color:var(--mark);width:5.6em}
+.left{display:flex;flex-direction:column}.left .fig{order:0}.cause{padding:14px 22px;margin:0;max-width:none;font-weight:500;min-height:6.2em;border-top:2px solid var(--rule)}
+.left .note{margin:0;border-top:2px solid var(--rule)}.plot{border-top:2px solid var(--rule);padding:14px 18px 8px}.ctl .plot{margin:18px -4px 0;padding:14px 0 0}.plot svg{display:block;width:100%;height:280px}.plot text{fill:var(--ink);font:500 14px var(--body)}.plot h3{font-size:20px;margin-bottom:4px}
+.learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:30px}.learn h3{margin-bottom:10px}.eq{font:500 19px/1.5 var(--body);background:var(--card);padding:12px 16px;margin:0 0 12px;overflow-x:auto}
+ol.work{margin:0;padding-left:1.3em}ol.work li{margin-bottom:.55em;font-variant-numeric:tabular-nums}ol.work b{color:var(--hot);font-weight:600}
+.quiz{margin-top:28px;max-width:760px}dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 1em}dt{font-weight:600}dd{margin:0}
+.note{background:var(--card);padding:18px 22px;margin-top:24px}.note p:last-child{margin:0}
+footer{background:light-dark(#14181b,#0c0e10);color:#fff;padding:44px 0 56px}footer a{color:#ff9a78}footer h2{margin-bottom:16px}footer h3{margin:26px 0 8px}footer li{margin-bottom:.6em;max-width:75ch}footer p{max-width:75ch}
+@media(max-width:860px){.top .grid{gap:0!important}.top .grid>div:first-child,.left{display:contents}.top h1{order:1}.top .grid>div>p{order:2}.top .fig{order:3}#stage{order:4}.fig{position:sticky;top:47px;z-index:2;border-bottom:2px solid var(--rule)}.fig svg{max-height:42vh}.bench{background:none}.cause{border-top:0;min-height:0}.left>*{background:var(--card)}.left .plot{order:3}.left .note{order:4}}
+</style>
+<footer id="notes"><div class="wrap">
+<h2>One heat, in eight ideas</h2>
+<ul><li>Sulfur, and any excess silicon, are cheapest to remove before the converter. Every step costs heat.</li><li>Oxygen takes silicon first, then carbon, then iron.</li><li>Lance height decides how much iron oxide, and so how much foam, sits on the metal.</li><li>Mass and heat balance together fix the charge. Scrap is the coolant that absorbs the surplus heat.</li><li>As carbon burns out the metal's freezing point climbs, so the bath has to keep getting hotter to stay liquid.</li><li>The last hundredths of a percent of carbon cost the most oxygen and iron.</li><li>Phosphorus leaves in a cool, limy slag. Sulfur mostly stays.</li><li>If the steel is still too cold, aluminium can reheat it, best with fresh oxygen gas.</li></ul>
+<p>The natural next topic is the ladle: deoxidation, alloying and desulfurization after tapping.</p>
+<h3>Where this lesson departs from the guide</h3>
+<ul>
+<li><strong>Oxygen row, Table 10-3 (p. 28).</strong> The hot metal and slag terms are printed with plus signs. Equation 10-5 needs them negative, and the guide's own answer only fits that way.</li>
+<li><strong>Charge answer (p. 28–29).</strong> The printed masses satisfy the iron, oxygen, gas and slag rows but leave about 115 MJ per tonne unabsorbed in the heat row. Solving the same six equations gives 820 kg of hot metal and 232 kg of scrap, not 885 and 172. This lesson uses the solved values.</li>
+<li><strong>Carbon heating (p. 7).</strong> 13 MJ per tonne is matched to 1.4 °C. With the guide's own heat capacity, about 0.9 MJ per tonne per °C, it is 14 °C. The silicon figure is low by the same factor.</li>
+<li><strong>Last-carbon formula (p. 8).</strong> It is labelled in percent. Burning 1 kg of carbon takes about 0.93 m³ of oxygen, so its 0.98 only makes sense per 0.1% (1 kg per tonne). It is used that way here.</li>
+<li><strong>Two reactions (p. 15).</strong> Equation 8-4 should give CO, not SiO₂. Equation 8-8 needs 5/2 O₂, not 2/5.</li></ul>
+<h3>Sources</h3>
+<ul><li>World Steel Association, <em>Basic Oxygen Steelmaking Simulation User Guide</em>, version 2.00. Problems, data and page numbers come from here.</li><li><a href="https://www.ispatguru.com/understanding-steel-making-operations-in-basic-oxygen-furnace/">Ispat Guru, Understanding steel making operations in basic oxygen furnace</a>. Vessel, sequence and slag practice.</li><li><a href="https://www.ispatguru.com/pre-treatment-of-hot-metal/">Ispat Guru, Pre-treatment of hot metal</a>. Silicon, sulfur and phosphorus removal, heat effects and relative costs.</li><li><a href="https://www.jfe-21st-cf.or.jp/chapter_2/2e_1.html">JFE 21st Century Foundation, Hot metal pretreatment</a>. The split refining route, where each step is done, and the treatment agents.</li><li><a href="https://www.totalmateria.com/en-us/articles/the-oxygen-steelmaking-process/">Total Materia, The oxygen steelmaking process</a>. Sulfur equation and phosphorus conditions.</li></ul>
+<h3>For learning only</h3>
+<p>These are simplified models, not operating instructions. Real converters can slop, spark and throw metal. Heats are run by trained crews under plant procedures.</p>
+</div></footer>
+<script>{
+const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+
+// Pure steelmaking model. Inputs in, every output out. No drawing code here.
+const M = {};
+M.solve = (A, b) => {                       // Gauss elimination with pivoting
+  const n = b.length, m = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(m[r][c]) > Math.abs(m[p][c])) p = r;
+    [m[c], m[p]] = [m[p], m[c]];
+    for (let r = 0; r < n; r++) if (r !== c) { const f = m[r][c] / m[c][c]; for (let k = c; k <= n; k++) m[r][k] -= f * m[c][k]; }
+  }
+  return m.map((r, i) => r[n] / r[i]);
+};
+// Guide sections 10.3 and 10.4, per tonne of liquid steel.
+M.CHARGE0 = { C: 4.5, Si: 0.4, T: 1350, TA: 1650, PCR: 0.08, v: 4, loss: 65 };
+M.charge = (i) => {
+  const Mn = 0.5, P = i.P ?? 0.08, steel = { C: 0.05, Mn: 0.12, P: 0.01 }, FeL = 18, OFe = 0.33 * FeL, TG = 1500;
+  const FeH = 100 - i.C - i.Si - Mn - P, FeA = 100 - 0.05 - 0.12 - 0.01;
+  const q = { C: [i.C / 100, 10 * steel.C], Mn: [Mn / 100, 10 * steel.Mn], P: [P / 100, 10 * steel.P], Si: [i.Si / 100, 0] };
+  const sum = (w, k) => Object.keys(w).reduce((s, e) => s + w[e] * q[e][k], 0);
+  const o = { C: 16 / 12 * (1 - i.PCR) + 32 / 12 * i.PCR, Mn: 16 / 55, P: 80 / 62, Si: 32 / 28 };
+  const g = 28 / 12 * (1 - i.PCR) + 44 / 12 * i.PCR;
+  const s = { Mn: 71 / 55, P: 142 / 62, Si: 60 / 28 };
+  const gas = (0.00128 * (1 - i.PCR) + 0.00136 * i.PCR) * (TG - 1600);
+  const h = { C: -3.37 * (1 - i.PCR) - 16.79 * i.PCR + gas, Mn: -5.34, P: -23.8, Si: -24.4 };
+  const dT = i.TA - 1600;
+  // unknowns: hot metal, scrap, lime, oxygen, slag, gas
+  const A = [
+    [FeH / 100, 1, 0, 0, -FeL / 100, 0],
+    [-sum(o, 0), 0, 0, 1, -OFe / 100, 0],
+    [g * q.C[0], 0, 0, 0, 0, -1],
+    [sum(s, 0), 0, 1, 0, -(100 - FeL - OFe) / 100, 0],
+    [i.v * 60 / 28 * i.Si / 100, 0, -1, 0, 0, 0],
+    [0.00087 * (1600 - i.T) + sum(h, 0), 1.35, 1.5, -5.62, -0.0296 * FeL + 0.00204 * dT, 0]];
+  const b = [FeA * 10, -sum(o, 1), g * q.C[1], sum(s, 1), 0, sum(h, 1) - i.loss - 0.00082 * dT * 1000];
+  const x = M.solve(A, b);
+  const [hm, scrap, lime, o2, slag, off] = x;
+  return { hm, scrap, lime, o2, slag, gas: off, o2m3: o2 / 1.429, Q: { C: q.C[0] * hm - q.C[1], Mn: q.Mn[0] * hm - q.Mn[1], P: q.P[0] * hm - q.P[1], Si: q.Si[0] * hm }, A, b, share: scrap / (hm + scrap), ok: scrap >= 0 };
+};
+M.PRINTED = { hm: 885.3, scrap: 171.6, lime: 30.4, o2: 65.6, slag: 57.2, gas: 96.0 };
+M.residual = (sys, a) => { const v = [a.hm, a.scrap, a.lime, a.o2, a.slag, a.gas]; return sys.A.map((r, k) => r.reduce((s, c, j) => s + c * v[j], 0) - sys.b[k]); };
+// Guide 6.2.1. Hot metal with 0.5 Mn, 0.4 Si, 0.02 S, 0.08 P.
+M.liquidus = (C, e = { Mn: 0.5, Si: 0.4, S: 0.02, P: 0.08 }) => {
+  if (C > 4.4) return 389 * C - 10.5 * e.Mn + 105 * e.Si + 140 * e.S + 128 * e.P - 506;
+  const tail = 4 * e.Mn + 14 * e.Si + 45 * e.S + 30 * e.P;
+  return C < 0.5 ? 1537 - 73.1 * C - tail : 1531 - 61.5 * C - tail;
+};
+// Guide 6.2 (5 C per tonne, 13 MJ per tonne per 0.1 % C) and equation 8-3.
+M.PER_TENTH_C = 13 / 0.9;
+M.scrap = ({ scrap, T, burn }) => {
+  const hm = 250, mixed = (scrap * 0.05 * 0.95 + hm * 4.5) / (hm + scrap), burnt = Math.min(burn, mixed - 0.05), C = mixed - burnt;
+  const cooled = T - 5 * scrap, bath = cooled + burnt * 10 * M.PER_TENTH_C, liq = M.liquidus(C);
+  return { mixed, C, burnt, cooled, bath, liq, margin: bath - liq, startMargin: cooled - M.liquidus(mixed) };
+};
+// Guide 6.3.3, carbon in kg/t (see the notes section).
+M.tail = (c) => ({ o2: 10 * (0.98 * (0.8 - c) + 0.15 * (1 / c - 1 / 0.8)), ideal: 10 * 0.98 * (0.8 - c), share: 0.98 / (0.98 + 0.15 / (c * c)), next: (0.98 + 0.15 / (c * c)) / 10 });
+// Guide 8.2.1 with an equilibrium split; sulfur from Total Materia eq. 16.
+M.slag = ({ Pin, Lp, T, slag, B }) => {
+  const L = Lp / Math.pow(1.6, (T - 1650) / 50), loadP = Pin * 8.2, loadS = 0.02 * 8.2 + 0.015 * 2.32;
+  const Ls = 1.42 * B - 0.13 * 23.2 + 0.89;
+  const split = (load, K) => { const pct = load / (10 + K * slag / 100); return { pct, slagKg: load - pct * 10, frac: 1 - pct * 10 / load }; };
+  return { L, Ls, loadP, loadS, P: split(loadP, L), S: split(loadS, Ls) };
+};
+// Guide 9.3.3, aluminium per tonne of steel.
+M.alu = ({ kg, T, slag, src }) => {
+  const o = 0.89, d = (T - 1600) / 1000, h1 = -0.17 + 1.175 * d + o * (-5.62 + 1.17 * d), hr = -22.32;
+  const total = -(h1 + hr), pay = src === "gas" ? 0 : src === "bath" ? 5.62 * o : (5.62 + 8.7) * o;
+  const net = total - pay, cap = 0.82 + 0.00204 * slag;
+  return { h1, hr, total, pay, net, cap, dT: kg * net / cap, end: T + kg * net / cap, o2: o * kg, al2o3: 1.89 * kg };
+};
+// Guide figure 6-1, read off the chart. x is the fraction of the blow.
+M.CURVES = {
+  Si: [[0, 0], [0.33, 100], [1, 100]], C: [[0, 0], [0.33, 28], [0.69, 78], [1, 100]],
+  Mn: [[0, 0], [0.33, 63], [0.87, 63], [1, 72]], P: [[0, 0], [0.33, 50], [0.87, 50], [1, 80]],
+  Fe: [[0, 0], [0.33, 5], [0.69, 5], [0.87, 10], [1, 20.5]] };
+M.lerp = (k, x) => { for (let i = 1; i < k.length; i++) if (x <= k[i][0]) { const [a, p] = k[i - 1], [b, q] = k[i]; return p + (q - p) * (x - a) / (b - a || 1); } return k[k.length - 1][1]; };
+// Hot metal pre-treatment, per tonne of hot metal. Heat figures from the Ispat Guru pre-treatment article.
+M.HANDLING = 35;                              // assumed loss per treatment, C: three steps come to just over 100
+M.prep = ({ T0, Si0, Si1, src, S0, S1, way, dep }) => {
+  const P0 = 0.08, dSi = Math.max(0, Si0 - Si1), Si = Si0 - dSi, dS = Math.max(0, S0 - S1), S = S0 - dS, doSi = dSi > 1e-6, doS = dS > 1e-6, doP = dep === "on";
+  const react = doSi ? dSi * 10 * (src === "gas" ? 27 : -10) : 0, a = T0 + react - (doSi ? M.HANDLING : 0), b = a - (doS ? M.HANDLING : 0), T = b - (doP ? M.HANDLING : 0);
+  const pWorks = doP && Si <= 0.15 + 1e-9, P = pWorks ? P0 * 0.3 : P0, steps = doSi + doS + doP, liq = M.liquidus(4.5, { Mn: 0.5, Si, S, P });
+  const bof = M.charge({ ...M.CHARGE0, Si, T, P });
+  return { Si, S, P, P0, T, a, b, react, dSi, dS, steps, doSi, doS, doP, pWorks, o2: src === "gas" ? dSi * 14 : 0, reagent: dS * 10 * (way === "kr" ? 56.08 : 24.31) / 32.06, iron: steps * 20 * 0.4, liq, margin: T - liq, scrap: bof.scrap, slag: bof.slag, lime: bof.lime };
+};
+
+// Drawing helpers on top of the isometric kit. World units: 16 to the metre in the converter figures, z up.
+const V3 = { dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]] };
+const viewDir = (P) => { const a = P.azimuth * Math.PI / 180, e = P.elevation * Math.PI / 180; return [Math.cos(a) * Math.cos(e), Math.sin(a) * Math.cos(e), Math.sin(e)]; };
+const n1 = (v) => Math.round(v * 10) / 10;
+const dOf = (pts, P, close = true) => pts.length < 2 ? "" : "M" + pts.map((p) => { const s = iso(p, P); return n1(s[0]) + " " + n1(s[1]); }).join("L") + (close ? "Z" : "");
+const pathEl = (d, cls, extra = "") => d ? `<path class="${cls}" d="${d}" ${extra}/>` : "";
+const hull2 = (pts) => { const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), c = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), h = (l) => { const r = []; for (const q of l) { while (r.length > 1 && c(r[r.length - 2], r[r.length - 1], q) <= 0) r.pop(); r.push(q); } r.pop(); return r; }; return h(p).concat(h(p.reverse())); };
+const dFlat = (pts) => "M" + pts.map((s) => n1(s[0]) + " " + n1(s[1])).join("L") + "Z";
+const S = (p, o) => solidSvg(p, o), L = (d, o) => lineSvg(d, o), D = (p, o) => dotsSvg(p, o);
+const box = (x, y, w, d, z, h, P, o = {}) => S(slabOf({ x, y, w, d, r: o.r ?? 1.5 }, z, h, P, 3, o.bevel ?? 0.5), { tone: o.tone || "mid", inner: o.inner || "", className: o.cls });
+const cyl = (x, y, r, z, h, P, o = {}) => S(cylinder(x, y, r, z, h, P, o.steps || 36, o.bevel ?? 0), { tone: o.tone || "mid", crease: o.crease, inner: o.inner || "", className: o.cls, lit: o.lit });
+const screws = (plan, inset, z, P) => D(corners(plan, inset).map(([x, y]) => iso([x, y, z], P)), { size: 0.7 });
+const label = (at, to, text, P, anchor = "start") => { const a = iso(at, P), b = [a[0] + to[0], a[1] + to[1]]; return `<g class="lab"><path class="lab-line" d="M${n1(a[0])} ${n1(a[1])}L${n1(b[0])} ${n1(b[1])}"/><circle cx="${n1(a[0])}" cy="${n1(a[1])}" r="1.8"/><text x="${n1(b[0] + (anchor === "start" ? 4 : anchor === "end" ? -4 : 0))}" y="${n1(b[1] + (anchor === "middle" ? (to[1] > 0 ? 12 : -5) : 4))}" text-anchor="${anchor}">${text}</text></g>`; };
+
+// A convex polygon in the x-z plane pushed along y: tipped boxes, chutes, beams.
+function prismXZ(poly, y0, y1, P, cls = "") {
+  const v = viewDir(P), area = poly.reduce((s, [x, z], i) => { const [X, Z] = poly[(i + 1) % poly.length]; return s + x * Z - X * z; }, 0);
+  const p = area > 0 ? poly : poly.slice().reverse(), out = [];
+  const all = p.flatMap(([x, z]) => [[x, y0, z], [x, y1, z]]).map((q) => iso(q, P));
+  out.push(pathEl(dFlat(hull2(all)), "iso-fill"));
+  p.forEach(([x, z], i) => { const [X, Z] = p[(i + 1) % p.length], n = [Z - z, 0, x - X], l = Math.hypot(n[0], n[2]) || 1, f = V3.dot(n, v) / l; if (f > 0.02) out.push(pathEl(dOf([[x, y0, z], [X, y0, Z], [X, y1, Z], [x, y1, z]], P), n[2] / l > 0.6 ? "iso-top" : "iso-shade", 'data-shade="1"') + L(dOf([[x, y1, z], [X, y1, Z]], P, false), { tone: "faint" })); });
+  out.push(pathEl(dOf(p.map(([x, z]) => [x, y1, z]), P), "iso-shade", 'data-shade="2"'));
+  out.push(pathEl(dOf(p.map(([x, z]) => [x, y1, z]), P), "iso-line", 'data-tone="lo"'));
+  out.push(pathEl(dFlat(hull2(all)), "iso-line iso-edge", 'data-tone="mid"'));
+  return `<g class="iso-solid ${cls}">${out.join("")}</g>`;
+}
+
+// A vessel of revolution cut open on the plane y = 0, tilted about the y axis. Liquids stay level at any tilt.
+let cutSeq = 0;
+function makeCut({ inner, outer, brick, shell = 3, pivot, ring = null, tap = null, courses = 8, P }) {
+  const v = viewDir(P), id = "cut" + (++cutSeq), N = 14;
+  const seg = (pr, t) => { for (let i = 1; i < pr.length; i++) if (t <= pr[i][0]) { const [a, p] = pr[i - 1], [b, q] = pr[i]; return p + (q - p) * (t - a) / (b - a || 1); } return 0; };
+  const s0 = inner[0][0], s1 = inner[inner.length - 1][0], cells = [];
+  for (let i = 0; i < 56; i++) { const s = s0 + (s1 - s0) * (i + 0.5) / 56, r = seg(inner, s); for (let j = 0; j < 44; j++) { const t = -r + 2 * r * (j + 0.5) / 44; cells.push([s, t, 2 * Math.sqrt(r * r - t * t) * (2 * r / 44) * ((s1 - s0) / 56)]); } }
+  const volume = cells.reduce((a, c) => a + c[2], 0);
+  const profile = (pr) => pr.map(([s, r]) => [s, r]).concat(pr.slice().reverse().map(([s, r]) => [s, -r]));
+  const F = (deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), q = Math.sin(a); return (s, t, y = 0) => [pivot.x + t * c + (s - pivot.s) * q, y, pivot.z - t * q + (s - pivot.s) * c]; };
+  const levelOf = (deg, vols) => { const f = F(deg), list = cells.map(([s, t, w]) => [f(s, t)[2], w]).sort((a, b) => a[0] - b[0]); const out = []; let acc = 0, k = 0; for (const want of vols) { while (k < list.length && acc < want * volume) acc += list[k++][1]; out.push(k ? list[k - 1][0] : list[0][0] - 1); } return out; };
+  const clipZ = (poly, z, below) => { const out = [], ok = (p) => below ? p[2] <= z : p[2] >= z; poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length]; if (ok(p)) out.push(p); if (ok(p) !== ok(q)) { const k = (z - p[2]) / (q[2] - p[2]); out.push([p[0] + (q[0] - p[0]) * k, 0, z]); } }); return out; };
+  const half = (f, s, r, n = N) => Array.from({ length: n + 1 }, (_, i) => { const a = Math.PI * i / n; return f(s, r * Math.cos(a), -r * Math.sin(a)); });
+  return {
+    volume, F, levelOf,
+    draw({ deg = 0, layers = [], cls = "", coat = 0 }) {
+      const f = F(deg), back = [], mid = [], front = [];
+      if (ring) { const pts = [ring.s0, ring.s1].flatMap((s) => half(f, s, ring.r).concat(half(f, s, ring.r - 9))); back.push(pathEl(dFlat(hull2(pts.map((p) => iso(p, P)))), "iso-shade iso-ringback", 'data-shade="0"') + pathEl(dFlat(hull2(pts.map((p) => iso(p, P)))), "iso-line", 'data-tone="mid"')); }
+      const shellPts = outer.flatMap(([s, r]) => r ? half(f, s, r) : [f(s, 0)]).map((p) => iso(p, P));
+      const shellD = dFlat(hull2(shellPts));
+      back.push(pathEl(shellD, "iso-fill") + pathEl(shellD, "iso-shade", 'data-shade="1"') + pathEl(shellD, "iso-line", 'data-tone="hi"'));
+      const inP = profile(inner).map(([s, t]) => f(s, t)), mouth = half(f, s1, inner[inner.length - 1][1]);
+      const outP = profile(outer).map(([s, t]) => f(s, t));
+      const clipD = dOf(inP, P) + dOf(mouth, P);
+      back.push(`<clipPath id="${id}"><path d="${clipD}"/></clipPath>`);
+      // lip of the mouth, seen past the cut
+      const lipO = half(f, outer[outer.length - 1][0], outer[outer.length - 1][1]);
+      back.push(pathEl(dOf(lipO.concat(half(f, s1, inner[inner.length - 1][1]).reverse()), P), "brick-top"));
+      const cav = [pathEl(clipD, "cav")];
+      const S1 = inner.filter((p) => p[1] > 0);
+      for (let k = 1; k < S1.length; k++) for (let i = 0; i < N; i++) {
+        const [sa, ra] = S1[k - 1], [sb, rb] = S1[k], a0 = Math.PI * i / N, a1 = Math.PI * (i + 1) / N, g = (s, r, a) => f(s, r * Math.cos(a), -r * Math.sin(a));
+        const q = [g(sa, ra, a0), g(sa, ra, a1), g(sb, rb, a1), g(sb, rb, a0)], am = (a0 + a1) / 2;
+        let n = V3.cross(V3.sub(q[1], q[0]), V3.sub(q[3], q[0])); const l = Math.hypot(...n) || 1, c = f((sa + sb) / 2, 0), m = g((sa + sb) / 2, (ra + rb) / 2, am); if (V3.dot(n, V3.sub(c, m)) < 0) n = n.map((x) => -x);
+        if (V3.dot(n, v) / l < 0) continue;
+        const light = V3.dot(n, [0.75, -0.2, 0.62]) / l; cav.push(pathEl(dOf(q, P), "wall", `data-b="${light > 0.55 ? 3 : light > 0.2 ? 2 : light > -0.2 ? 1 : 0}"`));
+      }
+      for (let i = 1; i < courses; i++) { const s = S1[0][0] + (s1 - S1[0][0]) * i / courses; cav.push(pathEl(dOf(half(f, s, seg(inner, s)), P, false), "course")); }
+      if (coat > 0) for (let i = 0; i < 26; i++) { const a = Math.PI * ((i * 0.618) % 1), s = 40 + ((i * 37) % 60) * coat; const r = seg(inner, s) - 0.5; cav.push(pathEl(dOf([f(s, r * Math.cos(a), -r * Math.sin(a)), f(s - 9, r * Math.cos(a), -r * Math.sin(a))], P, false), "coat")); }
+      // liquids
+      let cum = 0; const vols = layers.map((l) => (cum += l.vol)), zs = levelOf(deg, vols), fronts = [];
+      const topAt = zs.length - 1;
+      layers.forEach((l, i) => {
+        if (l.vol <= 1e-4) return;
+        const poly = clipZ(i ? clipZ(inP, zs[i - 1], false) : inP, zs[i], true);
+        if (poly.length > 2) fronts.push({ l, poly, z: zs[i] });
+      });
+      const surface = (z) => { const a = deg * Math.PI / 180, xs = clipZ(inP, z, true).filter((p) => Math.abs(p[2] - z) < 1e-6).map((p) => p[0]); if (xs.length < 2) return []; const x0 = Math.min(...xs), x1 = Math.max(...xs), pts = []; for (let i = 0; i <= 28; i++) { const u = x0 + (x1 - x0) * (1 - Math.cos(Math.PI * i / 28)) / 2, dx = u - pivot.x, dz = z - pivot.z, t = dx * Math.cos(a) - dz * Math.sin(a), s = pivot.s + dx * Math.sin(a) + dz * Math.cos(a), r = seg(inner, s); pts.push([u, -Math.sqrt(Math.max(0, r * r - t * t)), z]); } return pts; };
+      const paint = (k) => { const { l, poly, z } = fronts[k], top = surface(z); return pathEl(dOf(top, P), "liq-top " + l.cls) + pathEl(dOf(poly, P), "liq " + l.cls) + pathEl(dOf([top[0] || poly[0], top[top.length - 1] || poly[0]], P, false), "liq-edge " + l.cls); };
+      const solid = fronts.map((x, k) => k).filter((k) => !fronts[k].l.over), over = fronts.map((x, k) => k).filter((k) => fronts[k].l.over);
+      mid.push(solid.map(paint).join(""));
+      // cut faces: shell, then brick
+      const ringD = dOf(outP, P) + dOf(inP, P);
+      const face = [pathEl(ringD, "brick", 'fill-rule="evenodd"')], back1 = profile(outer.map(([s, r]) => [s, Math.max(0, r - shell)])).map(([s, t]) => f(s, t));
+      face.push(pathEl(dOf(outP, P) + dOf(back1, P), "shell", 'fill-rule="evenodd"'));
+      for (let i = 1; i < brick; i++) { const s = S1[0][0] + 4 + (s1 - S1[0][0] - 4) * i / brick; for (const g of [1, -1]) face.push(L(dOf([f(s, g * seg(inner, s)), f(s, g * (seg(outer, s) - shell))], P, false), { tone: "lo" })); }
+      if (tap) { const r0 = seg(inner, tap.s) - 0.6, r1 = seg(outer, tap.s1 ?? tap.s) + 0.8; face.push(pathEl(dOf([f(tap.s - 2.6, r0), f((tap.s1 ?? tap.s) - 2.6, r1), f((tap.s1 ?? tap.s) + 2.6, r1), f(tap.s + 2.6, r0)], P), "taphole")); }
+      face.push(pathEl(dOf(inP, P, false), "iso-line", 'data-tone="mid"') + pathEl(dOf(outP, P), "iso-line", 'data-tone="hi"'));
+      if (ring) for (const g of [1, -1]) { const q = [f(ring.s0, g * (ring.r - 9)), f(ring.s0, g * ring.r), f(ring.s1, g * ring.r), f(ring.s1, g * (ring.r - 9))]; face.push(pathEl(dOf(q, P), "ringcut") + pathEl(dOf([f(ring.s0 + 3, g * (ring.r - 6.5)), f(ring.s0 + 3, g * (ring.r - 2.5)), f(ring.s1 - 3, g * (ring.r - 2.5)), f(ring.s1 - 3, g * (ring.r - 6.5))], P), "ringhole")); }
+      const clip = `clip-path="url(#${id})"`;
+      return { back: back.join("") + `<g ${clip}>${cav.join("")}${mid.join("")}</g>`, over: `<g ${clip}>${over.map(paint).join("")}</g>`, face: face.join(""), f, zs, poly: (k) => (fronts.find((x) => x.l === layers[k]) || {}).poly };
+    }
+  };
+}
+const inside = (poly, x, z) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[2] > z) !== (b[2] > z) && x < (b[0] - a[0]) * (z - a[2]) / (b[2] - a[2]) + a[0]) c = !c; } return c; };
+const hash = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+// n fixed pseudo-random points inside a polygon on the cut plane
+const scatter = (poly, n, seed = 1, gap = 0) => { if (!poly || poly.length < 3) return []; const xs = poly.map((p) => p[0]), zs = poly.map((p) => p[2]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs), out = []; for (let i = 1; out.length < n && i < 4000; i++) { const x = x0 + (x1 - x0) * hash(i, seed), z = z0 + (z1 - z0) * hash(i + 0.5, seed + 7); if (inside(poly, x, z) && (i > 1500 || out.every((o) => Math.hypot(o[0] - x, o[2] - z) > gap))) out.push([x, 0, z]); } return out; };
+
+const CONVERTER = { inner: [[14, 0], [15, 20], [19, 34], [27, 44], [36, 48], [102, 48], [148, 27]], outer: [[0, 0], [1, 22], [6, 40], [16, 53], [30, 61], [36, 62], [104, 62], [150, 39]] };
+const LADLE = (r, h) => ({ inner: [[5, 0], [5.5, r - 6], [h, r - 3.5]], outer: [[0, 0], [0.5, r - 3], [h, r]] });
+
+// Lance: three-hole copper tip, water jacket, hose connections. Built once, moved with a transform.
+const lanceArt = (P, len) => [
+  cyl(0, 0, 3.6, 0, 7, P, { tone: "hi", cls: "copper", steps: 20 }), cyl(0, 0, 3, 7, len - 7, P, { tone: "hi", crease: "none", steps: 20, inner: [0.3, 0.6, 0.85].map((k) => L(sideArc(0, 0, 3, len * k, P, 12), { tone: "lo" })).join("") }),
+  cyl(0, 0, 5, len, 5, P, { tone: "mid", steps: 24 }), box(-4, 3, 8, 7, len + 4, 5, P), box(-11, -3, 8, 6, len + 7, 5, P), cyl(0, 0, 4, len + 5, 9, P, { steps: 24 }), cyl(0, 0, 5.4, len + 14, 3, P, { steps: 24, bevel: 0.4 })].join("");
+
+const shopP = fitProjection([[-168, 56, -18], [-168, -140, 0], [148, -140, 0], [148, 56, -18], [-160, -138, 346], [136, -138, 346], [0, -128, 380]], 640, 720, { pad: 26, azimuth: 62 });
+function shopBack(P) {
+  const o = [], floor = { x: -165, y: -140, w: 310, d: 196, r: 6 };
+  o.push(`<path class="iso-halo" d="${haloOf(floor, -18, 10, P)}"/>`);
+  corners(floor, 18).sort((a, b) => depthOf([...a, 0], P) - depthOf([...b, 0], P)).forEach(([x, y]) => o.push(cyl(x, y, 8, -18, 8, P, { tone: "lo" })));
+  o.push(S(slabOf(floor, -10, 10, P, 6, 1.4), { tone: "mid" }), L(planOutline(insetPlan(floor, 6), 0, P), { tone: "lo" }), screws(floor, 11, 0, P));
+  for (const y of [-22, 18]) { o.push(box(-158, y, 296, 4, 0, 3, P, { tone: "lo", r: 0.5 })); for (let x = -150; x < 135; x += 20) o.push(D([iso([x, y - 3, 0], P), iso([x, y + 7, 0], P)], { size: 0.6, tone: "lo" })); }
+  // mast and crane beam behind the vessel
+  for (const x of [-150, 126]) { o.push(box(x - 9, -139, 18, 18, 0, 5, P)); o.push(box(x - 6, -136, 12, 12, 5, 325, P, { inner: [60, 120, 180, 240, 300].map((z) => L(sideSeam({ x: x - 6, y: -136, w: 12, d: 12, r: 1.5 }, z, P, 3), { tone: "faint" })).join("") })); }
+  o.push(box(-160, -138, 296, 16, 330, 14, P, { inner: L(sideSeam({ x: -160, y: -138, w: 296, d: 16, r: 1.5 }, 337, P, 3), { tone: "lo" }) }));
+  o.push(box(-8, -134, 16, 12, 160, 214, P, { inner: [210, 260, 310].map((z) => L(sideSeam({ x: -8, y: -134, w: 16, d: 12, r: 1.5 }, z, P, 3), { tone: "faint" })).join("") }));
+  // trunnion bearing on its pedestal, behind the shell
+  o.push(box(-30, -112, 60, 34, 0, 8, P), box(-22, -106, 44, 24, 8, 104, P, { inner: [40, 75].map((z) => L(sideSeam({ x: -22, y: -106, w: 44, d: 24, r: 1.5 }, z, P, 3), { tone: "faint" })).join("") }), box(-26, -110, 52, 32, 112, 44, P, { bevel: 1 }), screws({ x: -26, y: -110, w: 52, d: 32, r: 2 }, 5, 156, P));
+  // off-gas duct and stack
+  o.push(box(24, -86, 56, 30, 238, 24, P), cyl(92, -72, 19, 228, 104, P, { inner: [250, 275, 300].map((z) => L(sideArc(92, -72, 19, z, P, 24), { tone: "lo" })).join("") }), cyl(92, -72, 21, 332, 5, P, { bevel: 0.6 }), L(ring(92, -72, 16, 337, P), { tone: "mid" }));
+  // flux bin with its chute
+  o.push(box(-112, -100, 40, 40, 256, 52, P, { bevel: 1, inner: L(sideSeam({ x: -112, y: -100, w: 40, d: 40, r: 1.5 }, 296, P, 3), { tone: "lo" }) }), L(planOutline({ x: -106, y: -94, w: 28, d: 28, r: 1 }, 308, P), { tone: "mid" }), prismXZ([[-104, 256], [-80, 256], [-86, 244], [-98, 244]], -92, -68, P), prismXZ([[-96, 246], [-88, 252], [-34, 232], [-36, 225]], -84, -76, P));
+  return o.join("");
+}
+function hood(P) {     // back half of the water-cooled skirt, cut like the vessel
+  const r = 43, z0 = 226, z1 = 250, h = (z, q) => Array.from({ length: 19 }, (_, i) => { const a = Math.PI * i / 18; return [q * Math.cos(a), -q * Math.sin(a), z]; });
+  const o = [pathEl(dFlat(hull2(h(z0, r).concat(h(z1, r - 10)).map((p) => iso(p, P)))), "iso-fill"), pathEl(dOf(h(z0, r).concat(h(z1, r - 10).reverse()), P), "iso-shade", 'data-shade="0"')];
+  for (let i = 1; i < 18; i++) { const a = Math.PI * i / 18; o.push(L(dOf([[r * Math.cos(a), -r * Math.sin(a), z0], [(r - 10) * Math.cos(a), -(r - 10) * Math.sin(a), z1]], P, false), { tone: "lo" })); }
+  o.push(pathEl(dOf(h(z1, r - 10), P), "iso-top"), L(dOf(h(z1, r - 10), P), { tone: "hi" }), L(dOf(h(z0, r), P, false), { tone: "hi" }), L(dOf([[r, 0, z0], [r - 10, 0, z1]], P, false), { tone: "hi" }), L(dOf([[-r, 0, z0], [10 - r, 0, z1]], P, false), { tone: "hi" }));
+  return o.join("");
+}
+const car = (x, w, P) => { const o = []; for (const y of [-24, 16]) for (const k of [x - w / 2 + 6, x + w / 2 - 6]) o.push(cyl(k, y + 4, 4, 3, 2, P, { tone: "lo", steps: 16 })); o.push(box(x - w / 2, -30, w, 58, 5, 6, P, { r: 3 }), screws({ x: x - w / 2, y: -30, w, d: 58, r: 3 }, 4, 11, P)); return o.join(""); };
+
+const lumps = (poly, n, P, size = 6, seed = 1) => scatter(poly, n, seed).map(([x, , z], i) => { const a = i * 1.7, s = size * (0.75 + (i % 4) * 0.12), q = [[-1, -0.5], [0.8, -0.6], [1, 0.5], [-0.7, 0.6]].map(([u, w]) => [x + (u * Math.cos(a) - w * Math.sin(a)) * s, z + (u * Math.sin(a) + w * Math.cos(a)) * s * 0.8]); return prismXZ(q, -5, -0.5, P, "scrap"); }).join("");
+const stream = (a, b, w, cls, P) => pathEl(dOf([[a[0] - w / 2, 0, a[2]], [a[0] + w / 2, 0, a[2]], [b[0] + w / 3, 0, b[2]], [b[0] - w / 3, 0, b[2]]], P), "stream " + cls);
+
+function makeShop(host, view = "0 0 640 720") {
+  const P = shopP, V = makeCut({ ...CONVERTER, brick: 13, courses: 9, shell: 3, pivot: { x: 0, z: 135, s: 72 }, ring: { s0: 62, s1: 82, r: 74 }, tap: { s: 112, s1: 116 }, P });
+  const HM = makeCut({ ...LADLE(30, 56), brick: 6, courses: 5, shell: 2, pivot: { x: -76, z: 246, s: 40 }, P });
+  const TL = makeCut({ ...LADLE(31, 44), brick: 6, courses: 4, shell: 2, pivot: { x: 0, z: 11, s: 0 }, P });
+  const SP = makeCut({ ...LADLE(26, 30), brick: 0, courses: 3, shell: 2, pivot: { x: -52, z: 11, s: 0 }, P });
+  const LEN = 126;
+  host.innerHTML = `<svg class="iso-svg" viewBox="${view}" role="img" aria-label="Cutaway of a steel shop: a brick-lined converter that tilts, an oxygen lance above it, a gas hood, a flux bin, a steel ladle and a slag pot on rails"><g>${shopBack(P)}</g><g>${hood(P)}</g><g data-k="v"></g><g data-k="fx"></g><g data-k="lance"><g>${box(-9, -122, 18, 10, LEN - 12, 20, P)}${box(-4, -112, 8, 110, LEN - 6, 6, P)}${lanceArt(P, LEN)}</g></g><g data-k="over"></g><g data-k="cars"></g><g data-k="charge"></g><g data-k="labs"></g></svg>`;
+  const g = Object.fromEntries([...host.querySelectorAll("[data-k]")].map((e) => [e.dataset.k, e]));
+  let carKey = "", carX = null;
+  return (s) => {
+    const layers = [{ vol: s.steel * 0.085, cls: s.solid ? "solidmetal" : s.hotmetal ? "iron" : "steel" }, { vol: s.slag * 0.022, cls: "slag" }, { vol: s.foam * 0.3, cls: "foam", over: true }];
+    const d = V.draw({ deg: s.tilt, layers, coat: s.coat || 0 }), f = d.f;
+    let vb = d.back;
+    if (s.scrap > 0.02) { const h = V.levelOf(s.tilt, [0.1])[0], poly = profileLow(CONVERTER.inner, f, h); vb += lumps(poly, Math.round(s.scrap * 16), P, 7); }
+    g.v.innerHTML = vb + d.face;
+    g.lance.setAttribute("transform", translateAlong(P, [0, 0, s.lance]));
+    // jet, sparks, off-gas
+    let fx = "";
+    const metal = d.zs[0];
+    if (s.blow) {
+      const tip = s.lance, w = Math.max(4, (tip - metal) * 0.22);
+      fx += pathEl(dOf([[-2.5, 0, tip], [2.5, 0, tip], [w, 0, metal + 1], [-w, 0, metal + 1]], P), "jet");
+      fx += pathEl(dOf(Array.from({ length: 25 }, (_, i) => { const a = i / 24 * 2 * Math.PI; return [w * Math.cos(a), Math.min(0, w * Math.sin(a)), metal + 0.5]; }), P), "dimple");
+      const n = s.splash ? 22 : 8, k = Math.floor(s.clock * 8); for (let i = 0; i < n; i++) { const u = ((i * 0.618 + s.clock * 0.9) % 1), side = i % 2 ? 1 : -1, x = side * (w + u * (s.splash ? 38 : 20)), z = metal + (s.splash ? 70 : 30) * 4 * u * (1 - u) * (0.5 + (i % 5) / 8); const q = iso([x, 0, z], P); fx += `<circle class="spark" cx="${n1(q[0])}" cy="${n1(q[1])}" r="${s.splash ? 2 : 1.5}"/>`; }
+    }
+    if (s.gas) for (let i = 0; i < 9; i++) { const u = (i / 9 + s.clock * 0.35) % 1, q = iso([Math.sin(i * 2.4) * 18 * (1 - u * 0.4), -8, 196 + u * 36], P); fx += `<circle class="puff" cx="${n1(q[0])}" cy="${n1(q[1])}" r="${n1(6 + u * 6)}" opacity="${n1(4 * u * (1 - u))}"/>`; }
+    if (s.flux) for (let i = 0; i < 10; i++) { const u = (i / 10 + s.clock * 0.8) % 1, q = iso([-26 + u * 16, -14, 226 - u * u * (226 - metal - 12)], P); fx += `<rect class="lime" x="${n1(q[0])}" y="${n1(q[1])}" width="4" height="4"/>`; }
+    if (s.nitrogen) for (let i = 0; i < 26; i++) { const u = ((i * 0.618 + s.clock * 0.7) % 1), side = i % 2 ? 1 : -1, q = iso([side * (6 + 40 * u), 0, metal + 90 * u * (1 - u * 0.35) * (0.4 + (i % 6) / 8)], P); fx += `<circle class="slagdrop" cx="${n1(q[0])}" cy="${n1(q[1])}" r="2"/>`; }
+    if (s.probe) { const a = [16, 0, metal - 6]; fx += pathEl(dOf([[14.6, 0, 244], [17.4, 0, 244], [17.4, 0, metal - 4], [14.6, 0, metal - 4]], P), "probe"); }
+    g.fx.innerHTML = fx; g.over.innerHTML = d.over + (s.foam > 0.06 ? `<g>${scatter(d.poly(2), Math.round(16 + 40 * s.foam), 3).map((p, i) => { const q = iso(p, P); return `<circle class="bub" cx="${n1(q[0])}" cy="${n1(q[1])}" r="${1.4 + (i % 4)}"/>`; }).join("")}</g>` : "");
+    // ladle car and slag pot
+    const key = [Math.round(s.ladle * 150), Math.round(s.pot * 40), Math.round(s.ladleX)].join();
+    if (key !== carKey) {
+      carKey = key;
+      const t = TL.draw({ layers: [{ vol: s.ladle * 0.62, cls: "steel" }] }), p = SP.draw({ layers: [{ vol: s.pot * 0.5, cls: "slag" }] });
+      g.cars.innerHTML = `<g>${car(-52, 66, P)}${p.back}${p.over}${p.face}</g><g transform="${translateAlong(P, [s.ladleX, 0, 0])}">${car(0, 76, P)}${t.back}${t.over}${t.face}</g>`;
+    }
+    let ch = "";
+    if (s.tapping) ch += stream(f(116, 57), [f(116, 57)[0], 0, 18 + s.ladle * 22], 6, "steel", P);
+    if (s.dumping) { const a = f(150, -30); ch += stream(a, [a[0] - 2, 0, 16 + s.pot * 12], 9, "slag", P); }
+    if (s.scrapBox > 0) { const a = -s.scrapBox * 0.75, c = Math.cos(a), q = Math.sin(a), X = (u, w) => [-86 + u * c - w * q, 236 + u * q + w * c]; ch += prismXZ([X(-52, 0), X(30, 0), X(34, 5), X(-52, 5)], -14, -10, P); ch += [0, 1, 2, 3, 4, 5].map((i) => { const u = ((i / 6 + s.clock * 0.5) % 1) * 80 - 46, [x, z] = X(u, 9 + (i % 3) * 3); return prismXZ([[x - 5, z - 3], [x + 5, z - 4], [x + 6, z + 3], [x - 4, z + 4]], -9, 2, P, "scrap"); }).join(""); ch += prismXZ([X(-52, 0), X(30, 0), X(34, 5), X(30, 18), X(-52, 18)], 3, 6, P) + L(dOf([X(-52, 5), X(33, 5)].map(([x, z]) => [x, 6, z]), P, false), { tone: "lo" }); for (const [x, z] of [X(-34, 18), X(12, 18)]) ch += L(dOf([[x, 5, z], [x, 5, 352]], P, false), { tone: "mid" }); ch += box(-122, -8, 72, 26, 352, 10, P); }
+    if (s.hmLadle > 0) { const deg = 20 + s.hmLadle * 72, h = HM.draw({ deg, layers: [{ vol: Math.min(0.7, (1 - s.poured) * 0.7), cls: "iron" }] }), lip = h.f(56, 30); if (s.pouring) ch += stream([lip[0] + 1, 0, lip[2] - 1], [lip[0] + 2, 0, 150], 7, "iron", P); ch += h.back + h.over + h.face; const hk = iso([-76, 0, 246], P); for (const y of [0, 34]) ch += L(dOf([[-76, y, 246], [-76, y, 352]], P, false), { tone: "hi" }); ch += `<circle class="pin" cx="${n1(hk[0])}" cy="${n1(hk[1])}" r="5"/>` + box(-98, -8, 44, 46, 352, 10, P); }
+    g.charge.innerHTML = ch;
+    if (s.labels !== carX) { carX = s.labels; g.labs.innerHTML = s.labels ? [label([0, 0, s.lance + 100], [-54, -26], "Oxygen lance", P, "end"), label([-30, 0, 240], [-66, 10], "Gas hood", P, "end"), label([60, 0, 170], [54, 22], "Steel shell", P), label([-52, 0, 130], [-54, 18], "Brick lining", P, "end"), label([50, 0, 176], [70, -14], "Tap hole", P), label([s.ladleX + 26, 0, 40], [14, 62], "Steel ladle", P, "middle"), label([-66, 0, 30], [-34, 66], "Slag pot", P, "middle")].join("") : ""; }
+  };
+}
+const profileLow = (inner, f, h) => { const p = inner.map(([s, r]) => f(s, r)).concat(inner.slice().reverse().map(([s, r]) => f(s, -r))), out = []; p.forEach((a, i) => { const b = p[(i + 1) % p.length]; if (a[2] <= h) out.push(a); if ((a[2] <= h) !== (b[2] <= h)) { const k = (h - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * k, 0, h]); } }); return out; };
+
+// Figure 3: seven sight columns. Each column's filled volume is proportional to its mass.
+const COLS = [["hm", "Hot metal", 20, "iron"], ["scrap", "Scrap", 20, "scrapfill"], ["lime", "Lime", 6.32, "limefill"], ["o2", "Oxygen", 6.32, "oxy"], ["steel", "Steel", 20, "steel"], ["slag", "Slag", 6.32, "slag"], ["gas", "Off-gas", 6.32, "gasfill"]];
+function makeColumns(host) {
+  const xs = [-178, -122, -80, -52, 28, 78, 112], W = 700, H = 400;
+  const base = { x: -212, y: -40, w: 352, d: 80, r: 8 };
+  const P = fitProjection([...boxCorners(base, -20, 0), [-178, 0, 152], [112, 0, 152]], W, H, { pad: 30, azimuth: 66 });
+  const o = [`<path class="iso-halo" d="${haloOf(base, -20, 12, P)}"/>`];
+  corners(base, 20).sort((a, b) => depthOf([...a, 0], P) - depthOf([...b, 0], P)).forEach(([x, y]) => o.push(cyl(x, y, 8, -20, 8, P, { tone: "lo" })));
+  o.push(S(slabOf(base, -12, 12, P, 8, 1.6), { tone: "mid" }), L(planOutline(insetPlan(base, 5), 0, P), { tone: "lo" }), screws(base, 11, 0, P));
+  const strip = { x: -204, y: 27, w: 336, d: 7, r: 1 }; o.push(S(slabOf(strip, 0, 0.8, P, 3), { tone: "lo", crease: "none" })); const tk = topTicks(-200, 128, 4, 5, 27.6, 0.8, [2.2, 4], P); o.push(L(tk.minor), L(tk.major, { tone: "mid" }));
+  o.push(box(-208, -32, 336, 9, 0, 6, P), box(-206, -30, 332, 5, 6, 3, P));
+  for (const x of [-203, -26, 122]) o.push(box(x - 2, -31, 7, 7, 6, 134, P, { r: 1 }), D([iso([x + 1.5, -27.5, 140], P)], { size: 0.8 }));
+  o.push(box(-208, -32, 336, 9, 134, 5, P, { bevel: 0.6 }));
+  const area = (r) => r * r / 400, hOf = (kg, r) => kg * 0.105 / area(r);           // same scale for every column
+  xs.forEach((x, i) => { const r = COLS[i][2]; o.push(cyl(x, 0, r + 4, 0, 5, P, { bevel: 0.5 }), cyl(x, 0, r + 2, 5, 2, P, { tone: "hi" })); });
+  host.innerHTML = `<svg class="iso-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A bench with seven glass columns. Four on the left hold what is charged: hot metal, scrap, lime, oxygen. Three on the right hold what comes out: steel, slag, off-gas.">${o.join("")}<g data-live></g></svg>`;
+  const g = host.querySelector("[data-live]"), top = 148;
+  return (x, ref) => {
+    const val = { ...x, steel: 1000 }, rf = { ...ref, steel: 1000 }; let s = "";
+    xs.forEach((cx, i) => {
+      const [k, name, r, cls] = COLS[i], h = Math.max(0.5, Math.min(top - 10, hOf(Math.max(0, val[k]), r))), z = 7;
+      const steps = r > 10 ? 44 : 28;
+      s += S(cylinder(cx, 0, r - 0.8, z, h, P, steps), { tone: "mid", className: "fluid " + cls });
+      const rr = Math.min(top - 10, hOf(rf[k], r)); s += pathEl(ring(cx, 0, r + 1.4, z + rr, P, steps), "mark");
+      s += L(ring(cx, 0, r, top, P, steps), { tone: "mid" });
+      const lx = [Math.cos((66 + 90) * Math.PI / 180) * r, Math.sin((66 + 90) * Math.PI / 180) * r];
+      for (const q of [1, -1]) s += L(rise([cx + lx[0] * q, lx[1] * q], z, top, P), { tone: "mid" });
+      for (let t = 20; t < 140; t += 20) s += L(sideArc(cx, 0, r, z + t, P, 14), { tone: "faint" });
+      s += cyl(cx, 0, r + 2.4, top, 4, P, { bevel: 0.4 });
+      const p = iso([cx, 34, -2], P); s += `<text class="tag" x="${n1(p[0])}" y="${n1(p[1] + 34 + (i === 3 || i === 6 ? 18 : 0))}" text-anchor="middle">${name}</text>`;
+    });
+    g.innerHTML = s;
+  };
+}
+
+// Figure 5: one oxygen main splits between two flow tubes. A float's height is that branch's share.
+function makeSplitter(host) {
+  const W = 640, H = 420, base = { x: -120, y: -52, w: 240, d: 104, r: 8 };
+  const P = fitProjection([...boxCorners(base, -20, 0), [-60, 0, 190], [60, 0, 190]], W, H, { pad: 34, azimuth: 60 });
+  const o = [`<path class="iso-halo" d="${haloOf(base, -20, 12, P)}"/>`];
+  corners(base, 18).sort((a, b) => depthOf([...a, 0], P) - depthOf([...b, 0], P)).forEach(([x, y]) => o.push(cyl(x, y, 8, -20, 8, P, { tone: "lo" })));
+  o.push(S(slabOf(base, -12, 12, P, 8, 1.6), { tone: "mid" }), L(planOutline(insetPlan(base, 5), 0, P), { tone: "lo" }), screws(base, 11, 0, P));
+  o.push(box(-96, -40, 192, 16, 0, 8, P)); for (const x of [-88, 76]) o.push(box(x, -37, 12, 10, 8, 166, P, { inner: [50, 100, 140].map((z) => L(sideSeam({ x, y: -37, w: 12, d: 10, r: 1.5 }, z, P, 3), { tone: "faint" })).join("") })); o.push(box(-96, -40, 192, 16, 174, 8, P, { bevel: 0.8 }));
+  // manifold: inlet tee, two valve bodies
+  o.push(box(-78, -9, 156, 18, 6, 14, P, { r: 4, bevel: 0.8, inner: L(sideSeam({ x: -78, y: -9, w: 156, d: 18, r: 4 }, 13, P, 3), { tone: "lo" }) }), D([-66, -34, 34, 66].map((x) => iso([x, 5, 20], P)), { size: 0.9 }));
+  o.push(cyl(0, 0, 9, 20, 5, P, { tone: "hi" }), cyl(0, 0, 6, 25, 16, P, { inner: L(sideArc(0, 0, 6, 33, P), { tone: "lo" }) }), cyl(0, 0, 13, 41, 4, P, { tone: "hi", inner: L(knurl(0, 0, 13, 41, 45, 40, P), { tone: "lo" }), bevel: 0.5 }), L(lineOnTop([-6, 0], [9, 0], 45, P), { tone: "hi", free: true }));
+  o.push(box(-14, 9, 28, 14, 7, 12, P, { r: 2 }), box(-11, 23, 22, 5, 8.5, 9, P, { r: 2 }), box(-9, 28, 18, 22, 9.5, 7, P, { r: 3 }));
+  for (const x of [-56, 56]) o.push(cyl(x, 0, 17, 20, 5, P, { bevel: 0.5 }), cyl(x, 0, 14, 25, 5, P, { tone: "hi" }));
+  const tags = [[-56, "To carbon"], [56, "To iron"]].map(([x, t]) => { const p = iso([x, 52, -12], P); return `<text class="tag" x="${n1(p[0])}" y="${n1(p[1] + 22)}" text-anchor="middle">${t}</text>`; }).join("");
+  host.innerHTML = `<svg class="iso-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="An oxygen manifold with two glass flow tubes. The float in the left tube shows the share of oxygen that burns carbon, the right one the share that burns iron.">${o.join("")}<g data-live></g>${tags}</svg>`;
+  const g = host.querySelector("[data-live]");
+  return (share, ref) => {
+    let s = "";
+    [[-56, share, ref, "cfill"], [56, 1 - share, 1 - ref, "fefill"]].forEach(([x, u, r0, cls]) => {
+      const z = 30, top = 160, r = 11, zf = z + 6 + u * 112;
+      s += S(cylinder(x, 0, r - 0.8, z, zf - z, P, 30), { tone: "mid", className: "fluid " + cls });
+      s += cyl(x, 0, 4, zf, 4, P, { tone: "hi", steps: 20, cls: "float" }) + cyl(x, 0, 8.6, zf + 4, 5, P, { tone: "hi", steps: 26, cls: "float" });
+      s += pathEl(ring(x, 0, r + 1.2, z + 6 + r0 * 112, P, 30), "mark");
+      for (let k = 0; k <= 10; k++) { const a = Math.PI / 3, w = k % 5 ? 0.35 : 0.7, zz = z + 6 + k * 11.2; s += L(dOf(Array.from({ length: 7 }, (_, i) => { const b = a - w + 2 * w * i / 6; return [x + r * Math.cos(b), r * Math.sin(b), zz]; }), P, false), { tone: k % 5 ? "lo" : "hi", free: true }); }
+      const c = [Math.cos(5 * Math.PI / 6) * r, Math.sin(5 * Math.PI / 6) * r]; for (const q of [1, -1]) s += L(rise([x + c[0] * q, c[1] * q], z, top, P), { tone: "mid" });
+      s += cyl(x, 0, 14, top, 5, P, { tone: "hi" }) + cyl(x, 0, 10, top + 5, 8, P) + cyl(x, 0, 6, top + 13, 7, P, { bevel: 0.4 });
+    });
+    g.innerHTML = s;
+  };
+}
+
+// Figure 6: a cut ladle. 40 blue dots are the phosphorus, 40 rings are the sulfur.
+function makeSettler(host) {
+  const W = 640, H = 400, base = { x: -112, y: -88, w: 224, d: 124, r: 8 };
+  const P = fitProjection([...boxCorners(base, -20, 0), [-70, -60, 128], [70, 0, 124]], W, H, { pad: 26, azimuth: 66 });
+  const V = makeCut({ inner: [[8, 0], [9, 58], [112, 66]], outer: [[0, 0], [1, 68], [116, 77]], brick: 10, shell: 3, courses: 8, pivot: { x: 0, z: 10, s: 0 }, ring: { s0: 72, s1: 84, r: 84 }, P });
+  const o = [`<path class="iso-halo" d="${haloOf(base, -20, 12, P)}"/>`];
+  corners(base, 18).sort((a, b) => depthOf([...a, 0], P) - depthOf([...b, 0], P)).forEach(([x, y]) => o.push(cyl(x, y, 8, -20, 8, P, { tone: "lo" })));
+  o.push(S(slabOf(base, -12, 12, P, 8, 1.6), { tone: "mid" }), L(planOutline(insetPlan(base, 5), 0, P), { tone: "lo" }), screws(base, 11, 0, P));
+  for (const y of [-60, -14]) o.push(box(-60, y, 120, 12, 0, 10, P, { r: 2 }));
+  host.innerHTML = `<svg class="iso-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A cutaway ladle with a slag layer floating on steel. Dots show how much of the phosphorus and the sulfur sits in each layer.">${o.join("")}<g data-live></g></svg>`;
+  const g = host.querySelector("[data-live]");
+  return (r, slag) => {
+    const d = V.draw({ layers: [{ vol: 0.5, cls: "steel" }, { vol: Math.max(0.03, slag / 53 * 0.2), cls: "slag" }] });
+    const dots = (n, f, cls, seed) => { const k = Math.round(n * f); return scatter(d.poly(1), k, seed, 6).concat(scatter(d.poly(0), n - k, seed + 1, 8)).map((p) => { const q = iso(p, P); return `<circle class="${cls}" cx="${n1(q[0])}" cy="${n1(q[1])}" r="${cls === "pdot" ? 3.4 : 3}"/>`; }).join(""); };
+    const tz = d.zs[1], mid = (d.zs[0] + d.zs[1]) / 2;
+    g.innerHTML = d.back + d.over + d.face + dots(40, r.P.frac, "pdot", 5) + dots(40, r.S.frac, "sdot", 9) + label([72, 0, mid], [44, -30], "Slag", P) + label([68, 0, 40], [48, 10], "Steel", P);
+  };
+}
+
+// Figure 7: ladle, aluminium bars and an immersion thermometer with a rising column.
+function makeAlu(host) {
+  const W = 640, H = 420, base = { x: -130, y: -86, w: 276, d: 122, r: 8 };
+  const P = fitProjection([...boxCorners(base, -20, 0), [-40, -60, 176], [116, -40, 176]], W, H, { pad: 24, azimuth: 64 });
+  const V = makeCut({ inner: [[8, 0], [9, 46], [96, 53]], outer: [[0, 0], [1, 55], [100, 63]], brick: 9, shell: 3, courses: 7, pivot: { x: -48, z: 10, s: 0 }, ring: { s0: 62, s1: 73, r: 70 }, P });
+  const o = [`<path class="iso-halo" d="${haloOf(base, -20, 12, P)}"/>`];
+  corners(base, 18).sort((a, b) => depthOf([...a, 0], P) - depthOf([...b, 0], P)).forEach(([x, y]) => o.push(cyl(x, y, 8, -20, 8, P, { tone: "lo" })));
+  o.push(S(slabOf(base, -12, 12, P, 8, 1.6), { tone: "mid" }), L(planOutline(insetPlan(base, 5), 0, P), { tone: "lo" }), screws(base, 11, 0, P));
+  for (const y of [-52, -12]) o.push(box(-98, y, 100, 11, 0, 10, P, { r: 2 }));
+  o.push(cyl(82, -58, 13, 0, 5, P, { bevel: 0.5 }), cyl(82, -58, 5, 5, 164, P, { inner: [40, 90, 130].map((z) => L(sideArc(82, -58, 5, z, P), { tone: "faint" })).join("") }), cyl(82, -58, 7, 169, 4, P));
+  const strip = { x: 40, y: -6, w: 66, d: 34, r: 2 }; 
+  host.innerHTML = `<svg class="iso-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A cutaway ladle of steel beside a stack of aluminium bars and a tall gauge that shows the steel temperature">${o.join("")}<g data-live></g></svg>`;
+  const g = host.querySelector("[data-live]");
+  return (r, i) => {
+    const d = V.draw({ layers: [{ vol: 0.66, cls: "steel" }, { vol: 0.02 + i.slag / 400, cls: "slag" }] });
+    let s = d.back + d.face;
+    // gauge: 1560 to 1760 C over 120 units
+    const gx = 82, gy = -22, z = 12, zt = (t) => z + (Math.max(1560, Math.min(1760, t)) - 1560) * 0.62;
+    s += cyl(gx, gy, 13, 0, 6, P, { bevel: 0.5 }) + cyl(gx, gy, 10, 6, 6, P, { tone: "hi" });
+    s += S(cylinder(gx, gy, 6.2, z, zt(r.end) - z, P, 24), { tone: "mid", className: "fluid steel" }) + pathEl(ring(gx, gy, 8.4, zt(i.T), P, 24), "mark");
+    const a = (64 + 90) * Math.PI / 180; for (const q of [1, -1]) s += L(rise([gx + q * 7 * Math.cos(a), gy + q * 7 * Math.sin(a)], z, 140, P), { tone: "mid" });
+    for (let t = 1560; t <= 1760; t += 20) { const w = (t % 100) ? 0.35 : 0.8, c = 64 * Math.PI / 180; s += L(dOf(Array.from({ length: 6 }, (_, k) => { const b = c - w + 2 * w * k / 5; return [gx + 7 * Math.cos(b), gy + 7 * Math.sin(b), zt(t)]; }), P, false), { tone: (t % 100) ? "lo" : "hi", free: true }); }
+    for (const t of [1600, 1700]) { const q = iso([gx - 9, gy, zt(t)], P); s += `<text class="tag" text-anchor="end" x="${n1(q[0] - 6)}" y="${n1(q[1] + 8)}">${t}</text>`; }
+    s += cyl(gx, gy, 9, 140, 5, P, { tone: "hi" }) + box(gx - 4, gy - 30, 8, 30, 145, 5, P);
+    // one bar is 0.25 kg per tonne
+    const n = Math.round(i.kg / 0.25); s += box(28, 4, 72, 28, 0, 4, P, { r: 2 });
+    for (let k = 0; k < n; k++) { const row = Math.floor(k / 4), c = k % 4; s += box(33 + c * 16, 7, 12, 22, 4 + row * 7, 6, P, { tone: "hi", r: 1, bevel: 0.8 }); }
+    g.innerHTML = s + label([-48, 0, 60], [-120, -40], "Steel", P, "end") + label([64, 32, 4], [30, 24], "Aluminium", P);
+  };
+}
+
+// Pre-treatment bay: three ladle stations on one bench. Dots show where each element sits.
+function makePrep(host) {
+  const W = 700, H = 420, base = { x: -196, y: -74, w: 392, d: 124, r: 8 }, X = [-124, 0, 124];
+  const P = fitProjection([...boxCorners(base, -20, 0), [-190, -60, 176], [190, -60, 176]], W, H, { pad: 22, azimuth: 66 });
+  const V = X.map((x) => makeCut({ inner: [[7, 0], [8, 33], [66, 39]], outer: [[0, 0], [1, 41], [70, 48]], brick: 7, shell: 2.5, courses: 6, pivot: { x, z: 13, s: 0 }, ring: { s0: 43, s1: 51, r: 54 }, P }));
+  const o = [`<path class="iso-halo" d="${haloOf(base, -20, 12, P)}"/>`];
+  corners(base, 20).sort((a, b) => depthOf([...a, 0], P) - depthOf([...b, 0], P)).forEach(([x, y]) => o.push(cyl(x, y, 8, -20, 8, P, { tone: "lo" })));
+  o.push(S(slabOf(base, -12, 12, P, 8, 1.6), { tone: "mid" }), L(planOutline(insetPlan(base, 5), 0, P), { tone: "lo" }), screws(base, 11, 0, P));
+  for (const x of [-188, -64, 60, 182]) o.push(box(x - 4, -70, 14, 14, 0, 4, P), box(x - 1, -67, 8, 8, 4, 154, P, { inner: [50, 100].map((z) => L(sideSeam({ x: x - 1, y: -67, w: 8, d: 8, r: 1.5 }, z, P, 3), { tone: "faint" })).join("") }));
+  o.push(box(-192, -70, 388, 14, 158, 9, P, { bevel: 0.8 }));
+  for (const y of [-26, 14]) { o.push(box(-184, y, 368, 5, 0, 3, P, { tone: "lo", r: 0.5 })); }
+  const tags = [["1 Silicon", -124], ["2 Sulfur", 0], ["3 Phosphorus", 124]].map(([t, x]) => { const p = iso([x, 50, -12], P); return `<text class="tag" x="${n1(p[0])}" y="${n1(p[1] + 20)}" text-anchor="middle">${t}</text>`; }).join("");
+  host.innerHTML = `<svg class="iso-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Three cutaway ladles of hot metal under a gantry. The first has silicon removed, the second sulfur, the third phosphorus. Dots show how much of each element is in the metal and how much has moved to the slag.">${o.join("")}<g data-live></g>${tags}</svg>`;
+  const g = $("[data-live]", host), arm = (x) => box(x - 3, -56, 6, 60, 148, 6, P), head = (x) => cyl(x, 0, 6, 146, 10, P, { bevel: 0.4 });
+  const rod = (x, z, r) => cyl(x, 0, r, z, 146 - z, P, { tone: "hi", steps: 18, crease: "none" });
+  return (r, s) => {
+    const plan = [[r.doSi, s.Si0 / 1.2, r.Si / 1.2, "sidot"], [r.doS, s.S0 / 0.07, r.S / 0.07, "sdot"], [r.doP, 1, r.P / r.P0, "pdot"]]; let out = "";
+    plan.forEach(([on, before, after, cls], i) => {
+      const x = X[i], d = V[i].draw({ layers: [{ vol: 0.6, cls: r.margin <= 0 && i === 2 ? "solidmetal" : "iron" }, { vol: on ? 0.13 : 0.02, cls: "slag" }] }), zm = d.zs[0], zs = d.zs[1];
+      out += car(x, 88, P) + d.back + d.over;
+      if (!on) out += "";
+      else if (i === 0 && s.src === "gas") out += pathEl(dOf([[x - 2, 0, 104], [x + 2, 0, 104], [x + 11, 0, zs], [x - 11, 0, zs]], P), "jet") + rod(x, 104, 2.6) + arm(x) + head(x);
+      else if (i === 0) { out += prismXZ([[x - 14, 146], [x + 14, 146], [x + 5, 116], [x - 5, 116]], -9, 9, P); for (let k = 0; k < 9; k++) { const q = iso([x - 4 + (k * 5) % 9, 0, 112 - k * (110 - zs) / 9], P); out += `<rect class="scale" x="${n1(q[0])}" y="${n1(q[1])}" width="4" height="4"/>`; } out += box(x - 17, -12, 34, 24, 146, 12, P, { bevel: 0.6 }); }
+      else if (i === 1 && s.way === "kr") out += box(x - 15, -4, 30, 5, zm - 24, 15, P, { tone: "hi" }) + cyl(x, 0, 6, zm - 26, 19, P, { tone: "hi", steps: 20 }) + rod(x, zm - 7, 3.6) + arm(x) + head(x) + box(x - 9, -10, 18, 18, 156, 16, P, { bevel: 0.6 });
+      else { out += rod(x, zm - 30, 2.8) + arm(x) + head(x); for (let k = 0; k < 14; k++) { const u = hash(k, 3), q = iso([x + (hash(k, 9) - 0.5) * (10 + u * 34), 0, zm - 30 + u * 28], P); out += `<circle class="bub" cx="${n1(q[0])}" cy="${n1(q[1])}" r="${1.4 + k % 3}"/>`; } }
+      const n0 = Math.round(26 * before), n1s = Math.round(26 * after), pts = scatter(d.poly(0), n1s, 11 + i, 6).concat(scatter(d.poly(1), n0 - n1s, 21 + i, 4));
+      out += pts.map((p) => { const q = iso(p, P); return `<circle class="${cls}" cx="${n1(q[0])}" cy="${n1(q[1])}" r="${cls === "sdot" ? 2.6 : 3}"/>`; }).join("") + d.face;
+    });
+    g.innerHTML = out;
+  };
+}
+
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const f0 = (v) => String(Math.round(v)), f1 = (v) => v.toFixed(1), f2 = (v) => v.toFixed(2), f3 = (v) => v.toFixed(3), pct = (v) => Math.round(v * 100) + "%";
+const smooth = (a, b, x) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+const ramp = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+const minus = (s) => String(s).replace(/-/g, "−");
+
+// ---------- the heat ----------
+const STAGES = [
+  [0, "Charge scrap", "The vessel tips toward the charging side and a crane slides scrap in. Scrap is a fifth or less of the metal, and it goes in first."],
+  [3, "Pour hot metal", "Liquid iron from the blast furnace follows, at about 1350 °C with 4.5% carbon. Its silicon and sulfur were lowered on the way, it has been weighed and sampled, and a computer has already set the oxygen, lime and lance plan."],
+  [6, "Lance down", "Upright again. The water-cooled lance comes down and stops about 3 m above the metal for the first, high blow. Ignition follows within seconds."],
+  [7.5, "Add lime, silicon burns", "Lime and dolomite drop in during the first minutes. Silicon burns first and forms silica, and lime turns it into a basic slag that foams."],
+  [13, "Carbon boils", "The lance is lower now. Nearly all the oxygen meets carbon. The carbon monoxide it makes stirs the bath and leaves through the hood, where it is cleaned and used as plant fuel."],
+  [22, "Sub-lance check", "About two minutes before the end a probe dips in and reads temperature and carbon. The last correction to the blow is worked out from it."],
+  [24, "Turn down and sample", "Oxygen off, lance up. The vessel tips over so the crew can take a sample and measure temperature. Too hot: add coolant. Too cold or too much carbon: blow again."],
+  [31, "Tap the steel", "Now it tips the other way. Steel at about 1650 °C runs out through the tap hole while the lighter slag floats behind. Alloys go into the ladle."],
+  [38, "Splash the slag", "Some slag is left in on purpose. Nitrogen from the lance throws it onto the walls, where it freezes and protects the brick."],
+  [41.5, "Dump the slag", "The rest is poured into the slag pot, and the vessel is ready for the next heat."]];
+const TILT = [[0, -45], [6, -45], [7, 0], [25, 0], [26.6, -86], [29.4, -86], [32, 98], [37, 104], [38.3, 0], [41.3, 0], [43, -126], [44, -126], [45, 0]];
+const LANCE = [[0, 236], [6.6, 236], [7.4, 141], [11, 138], [13, 114], [24, 112], [24.8, 236], [38.2, 236], [38.9, 114], [41, 114], [41.6, 236], [45, 236]];
+const heatAt = (t, clock) => {
+  const L1 = (k) => { let v = k[0][1]; for (let i = 1; i < k.length; i++) if (t >= k[i - 1][0]) v = k[i - 1][1] + (k[i][1] - k[i - 1][1]) * smooth(k[i - 1][0], k[i][0], t); return v; };
+  const poured = ramp(3.4, 5.6, t), tapped = ramp(32.2, 36.8, t), blow = t > 7.3 && t < 24.2, dumped = ramp(42.4, 44, t);
+  return { clock, tilt: L1(TILT), lance: L1(LANCE), steel: (0.8 * poured + 0.2 * ramp(8, 16, t)) * (1 - tapped), hotmetal: t < 15, scrap: ramp(0.3, 2.4, t) * (1 - ramp(8, 16, t)), slag: ramp(7.5, 12, t) * (1 - 0.35 * tapped) * (1 - dumped),
+    foam: 0.85 * smooth(8, 12, t) * (1 - smooth(19, 24, t)), blow, gas: t > 7.3 && t < 24.6, flux: t > 7.6 && t < 12, probe: t > 22 && t < 23.2, tapping: t > 32.2 && t < 36.8, ladle: tapped, ladleX: 104 - 63 * smooth(29.5, 31.5, t) + 63 * smooth(37.2, 38.2, t),
+    dumping: t > 42.4 && t < 44, pot: dumped, nitrogen: t > 38.9 && t < 41, coat: ramp(39, 41, t), scrapBox: t < 2.9 ? 1 : 0, hmLadle: t >= 2.9 && t < 6 ? ramp(2.9, 3.4, t) : 0, poured, pouring: t > 3.4 && t < 5.6, labels: t > 7 && t < 7.45 };
+};
+const drawShop = makeShop($("#f1")), time = $("#time"); let playing = false, last = 0, cl = 0, heatSeen = true;
+$("#slist").innerHTML = STAGES.map((s, i) => `<button data-i="${i}">${s[1]}</button>`).join("");
+let stageNow = -1;
+function showHeat() {
+  const t = +time.value, i = STAGES.reduce((a, s, k) => t >= s[0] - 0.001 ? k : a, 0), s = heatAt(t, cl);
+  s.labels = !playing && (s.tilt > -3 && s.tilt < 3) && t > 6.9 && t < 25; drawShop(s);
+  $("#clock").textContent = `${Math.floor(t)} min ${String(Math.floor(t % 1 * 60)).padStart(2, "0")} s`;
+  if (i !== stageNow) { stageNow = i; $("#sname").textContent = STAGES[i][1]; $("#stext").textContent = STAGES[i][2]; $$("#slist button").forEach((b, k) => k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")); }
+  time.setAttribute("aria-valuetext", `Minute ${Math.floor(t)}, ${STAGES[i][1]}`);
+}
+const setPlay = (p) => { playing = p; $("#play").textContent = p ? "Pause" : +time.value >= 45 ? "Run it again" : "Run the heat"; kick(); };
+$("#play").onclick = () => { if (!playing && +time.value >= 44.9) time.value = 0; setPlay(!playing); showHeat(); };
+time.oninput = () => { setPlay(false); showHeat(); };
+$("#slist").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; time.value = STAGES[b.dataset.i][0] + [1.2, 1, 1.3, 1.6, 2, 0.6, 3.4, 3.2, 1.6, 1.6][b.dataset.i]; setPlay(false); showHeat(); };
+
+// ---------- the problems ----------
+const grades = { CON: ["Construction", 0.16, 0.025, 0.10], ULC: ["Ultra-low carbon", 0.01, 0.075, 0.05], LPS: ["Linepipe", 0.08, 0.008, 0.01], ENG: ["Engineering", 0.45, 0.035, 0.08] };
+const PROBS = [
+{ id: "prep", nav: "Preparing the iron", title: "What should be cleaned out before the converter?", ref: 'Problem written for this lesson from the <a href="https://www.ispatguru.com/pre-treatment-of-hot-metal/">Ispat Guru article on pre-treatment of hot metal</a> and the <a href="https://www.jfe-21st-cf.or.jp/chapter_2/2e_1.html">JFE 21st Century Foundation page</a>',
+  text: "Very clean steel is more than the converter can manage alone, so the work is split. Silicon can be cut in the blast furnace runner. Sulfur and phosphorus are treated in the torpedo car or ladle on the way. Each treatment cleans the metal, but each one also costs heat, and some iron leaves with the slag that is raked off.",
+  route: ["Blast furnace", "Pre-treatment", "Converter", "Secondary refining"],
+  ask: "You take out 0.3% silicon with mill scale (solid iron oxide) instead of oxygen gas. How does the iron arrive?", opts: [["At the same temperature", 0, "The silicon burned is the same, but iron oxide has to be heated and broken up first. Switch the oxygen source and read the temperature."], ["About 110 °C colder", 1, "Gas adds about 27 °C for each 0.1% silicon. Scale takes away about 10. Over 0.3% that is a gap of 111 °C."], ["About 110 °C hotter", 0, "It is the other way round. Solid oxide absorbs heat before it gives up its oxygen."]],
+  ctl: [{ k: "T0", n: "Iron arriving at the bay", u: "°C", min: 1300, max: 1500, step: 10, f: f0 }, { k: "Si0", n: "Silicon at the start", u: "%", min: 0.3, max: 1.2, step: 0.05, f: f2 }, { k: "Si1", n: "Silicon aim", u: "%", min: 0.1, max: 0.7, step: 0.05, f: f2 }, { k: "src", n: "Oxygen for silicon", seg: [["gas", "Oxygen gas"], ["scale", "Mill scale"]] }, { k: "S0", n: "Sulfur at the start", u: "%", min: 0.04, max: 0.07, step: 0.005, f: f3 }, { k: "S1", n: "Sulfur aim", u: "%", min: 0.001, max: 0.04, step: 0.001, f: f3 }, { k: "way", n: "Sulfur removal", seg: [["kr", "Stir in lime"], ["mg", "Inject magnesium"]] }, { k: "dep", n: "Phosphorus treatment", seg: [["off", "Skip"], ["on", "Treat"]] }], start: { T0: 1400, Si0: 0.7, Si1: 0.4, src: "gas", S0: 0.05, S1: 0.005, way: "kr", dep: "off" },
+  run: (s) => M.prep(s), outs: [["Si", "Silicon sent on", "%", f2, 0.004], ["S", "Sulfur sent on", "%", f3, 0.0004], ["P", "Phosphorus sent on", "%", f3, 0.0004], ["T", "Iron temperature", "°C", f0, 0.6], ["iron", "Iron lost with slag", "kg/t", f0, 0.5], ["scrap", "Scrap it can melt", "kg/t steel", f0, 0.6], ["slag", "Converter slag", "kg/t steel", f0, 0.6]],
+  make: makePrep, draw(d, o, s) { d(o, s); }, caption: "Dark dots are silicon, white rings sulfur, blue dots phosphorus. Dots in the gold layer have moved to the slag. One tonne of steel is the basis for the two converter rows.",
+  cause: (o, s) => (o.margin < 0 ? `The iron would start to freeze: ${f0(o.T)} °C is below its freezing line of ${f0(o.liq)} °C. ` : `Iron reaches the converter at ${f0(o.T)} °C after ${["no treatment", "one treatment", "two treatments", "three treatments"][o.steps]}. `) + (o.doP && !o.pWorks ? "The phosphorus step is wasted: silicon is above 0.15%, so it takes the oxygen first." : o.doP ? "Phosphorus treatment works because silicon is already at or below 0.15%." : o.scrap < 0 ? "It is too cold to melt any scrap." : s.S1 < 0.002 && s.way === "kr" ? "That sulfur aim is below what stirring with lime is reported to reach." : `The converter can melt ${f0(o.scrap)} kg of scrap a tonne and will make ${f0(o.slag)} kg of slag.`),
+  plotT: "Temperature along the bay", plot: (p, o, s) => { p.axes([0, 3], [1000, 1800], ["Arrives", "After Si", "After S", "After P"], "°C", 1, 200); p.line([[0, o.liq], [3, o.liq]], "var(--mark)"); p.text(0.06, o.liq - 70, "Starts to freeze", "var(--mark)"); const q = [[0, s.T0], [1, o.a], [2, o.b], [3, o.T]]; p.line(q, "var(--hot)"); q.forEach((a) => p.dot(...a)); },
+  extra: () => `<div class="note"><h3>Where sulfur is cheapest to remove</h3><p>Relative cost for each kilogram of sulfur taken out, from the article.</p><div class="bars">${[["Hot metal ladle", 11], ["Blast furnace", 30], ["Steel ladle", 65], ["Converter", 180]].map(([n, v], i) => `<span>${n}</span><i class="${i ? "" : "best"}" style="width:${v / 1.8}%"></i><b>${v}</b>`).join("")}</div></div><div class="note"><h3>Take this iron to the converter</h3><p>Load the silicon, phosphorus and temperature you ended with into the charge problem.</p><button class="btn main" data-send="1">Use it in the charge</button></div>`,
+  theory: `<p class="eq">[Si] + O₂ → SiO₂<br>CaO + [S] + [C] → CaS + CO<br>[Mg] + [S] → MgS</p><p><strong>Silicon first.</strong> It takes oxygen ahead of phosphorus, so phosphorus treatment only works once silicon is below 0.15%. Lower silicon also means less silica, so less lime and slag later in the converter.</p><p><strong>Sulfur before the converter.</strong> Sulfur leaves best where there is carbon and little oxygen. Hot metal is like that. The converter is the opposite.</p><p><strong>Phosphorus last, if at all.</strong> It prefers cooler metal. But all the steps together can cost more than 100 °C, which often rules this one out. The usual agent is lime, iron oxide and fluorspar, blown in with a carrier gas.</p><p><strong>The order is not fixed.</strong> Both sources put silicon first. Ispat Guru puts phosphorus last because it likes cooler metal. JFE describes phosphorus next, since that step takes some sulfur with it, then a separate sulfur step for extra-low grades. This figure follows Ispat Guru.</p><p><strong>Rake between steps.</strong> Phosphorus in leftover slag can go back into the metal. Raked slag is about 40% iron.</p><p><strong>Hazards the article names.</strong> Phosphorus treatment in a ladle makes carbon monoxide, flame and heavy foam, so it needs gas capture. Magnesium gives off fume. Magnesium and calcium carbide must be kept dry.</p><p>Assumed here: 35 °C lost in handling per treatment, 20 kg of slag raked each time, and carbon held at 4.5%. The phosphorus step removes 70%, as in the article's example.</p>`,
+  work: (o, s) => [o.doSi ? `Silicon: ${f2(o.dSi)}% × ${s.src === "gas" ? "+270" : "−100"} °C per 1% = ${o.react > 0 ? "+" : ""}${minus(f0(o.react))} °C, less 35 °C handling. Now <b>${f0(o.a)} °C</b>.${s.src === "gas" ? ` Oxygen: ${f1(o.o2)} m³ a tonne.` : ""}` : "Silicon is already at the aim, so this step is skipped.", o.doS ? `Sulfur: remove ${f2(o.dS * 10)} kg a tonne. ${s.way === "kr" ? "Lime at 56/32" : "Magnesium at 24/32"} of that is at least <b>${f2(o.reagent)} kg</b>. Real use is higher.` : "Sulfur is already at the aim, so this step is skipped.", `After the sulfur step: <b>${f0(o.b)} °C</b>.`, o.doP ? `Phosphorus: ${o.pWorks ? "0.080% × 0.30 = <b>0.024%</b>" : "no change, silicon is still too high"}. Now ${f0(o.T)} °C.` : "Phosphorus is left for the converter slag.", `Iron raked off: ${o.steps} × 20 kg × 40% = <b>${f0(o.iron)} kg</b> a tonne.`, `Put ${f2(o.Si)}% Si and ${f0(o.T)} °C into the charge balance: <b>${f0(Math.max(0, o.scrap))} kg</b> scrap, ${f0(o.slag)} kg slag.`],
+  quiz: "Hot metal has 0.4% silicon and you need very low phosphorus. What comes first?", qo: [["Lower the silicon", 1, "Until silicon is below 0.15% it uses up the oxygen meant for phosphorus."], ["Start phosphorus treatment with more reagent", 0, "The extra oxygen would mostly burn silicon. Set the aim to 0.40% above, turn treatment on, and watch phosphorus stay put."], ["Heat the iron", 0, "Phosphorus removal prefers cooler metal, and silicon would still be in the way."]] },
+
+{ id: "blow", nav: "The blow", title: "Who gets the oxygen first?", ref: "Guide 6.3 and 6.4, Figure 6-1, p. 7–9",
+  text: "Hot metal carries silicon, manganese, phosphorus and carbon in a bath that is mostly iron. All of them can burn. The operator has two handles: how long to blow, and how high to hold the lance.",
+  ask: "One third of the way through the blow, which element is already gone?", opts: [["Carbon", 0, "Not yet. Carbon is only about 28% burned at that point."], ["Silicon", 1, "Silicon holds oxygen more tightly than the others, so it burns out first."], ["Phosphorus", 0, "About half is gone by then, and it stalls until the end of the blow."]],
+  ctl: [{ k: "x", n: "Progress of the blow", u: "%", min: 0, max: 100, step: 1, f: f0 }, { k: "lance", n: "Lance height", seg: [["high", "Too high"], ["mid", "Optimum"], ["low", "Too low"]] }], start: { x: 33, lance: "mid" },
+  run: (s) => { const x = s.x / 100, g = (k) => M.lerp(M.CURVES[k], x); return { Si: g("Si"), C: g("C"), Mn: g("Mn"), P: g("P"), Fe: g("Fe"), foam: x < 0.02 ? "none yet" : s.lance === "high" ? "rising" : s.lance === "low" ? "collapsing" : "steady", wear: s.lance === "high" ? "least" : s.lance === "low" ? "most" : "middle" }; },
+  outs: [["Si", "Silicon burned", "%", f0], ["C", "Carbon burned", "%", f0], ["Mn", "Manganese burned", "%", f0], ["P", "Phosphorus removed", "%", f0], ["Fe", "Iron burned", "kg/t", f1], ["foam", "Slag foam"], ["wear", "Lining wear cost"]],
+  live: true, view: "105 235 330 300", make: (h) => makeShop(h, "105 235 330 300"),
+  draw(d, o, s, c) { const x = s.x / 100, b = smooth(0.04, 0.3, x) * (1 - 0.8 * smooth(0.85, 1, x)); d({ clock: c, tilt: 0, lance: { high: 142, mid: 118, low: 101 }[s.lance], steel: 1, hotmetal: x < 0.5, scrap: 1 - ramp(0.05, 0.5, x), slag: 0.15 + 0.7 * smooth(0, 0.33, x), foam: b * { high: 1.15, mid: 0.7, low: 0.12 }[s.lance], blow: true, splash: s.lance === "low", gas: true, flux: x < 0.2, probe: false, ladle: 0, ladleX: 104, pot: 0, scrapBox: 0, hmLadle: 0, poured: 1 }); },
+  cause: (o, s) => (s.x <= 33 ? "First third: silicon, manganese and phosphorus burn, with some iron. Carbon gets what is left." : s.x <= 69 ? "Middle: almost every bit of oxygen now finds carbon. Manganese and phosphorus stand still." : "Last stretch: carbon is scarce, so oxygen turns on the iron.") + " " + { high: "Lance too high: part of the oxygen makes iron oxide, so the slag foams. The foam shields the brick, but unchecked it overflows.", mid: "Lance at optimum: foam holds steady.", low: "Lance too low: carbon strips the iron oxide out of the slag, the foam collapses and metal splashes the brick." }[s.lance],
+  plotT: "Share burned during the blow", plot: (p, o, s) => { p.axes([0, 100], [0, 100], "Progress of the blow, %", "% burned", 20, 25); [["Si", "var(--ink)", "Silicon", 27, 88], ["C", "var(--hot)", "Carbon", 79, 70], ["Mn", "var(--soft)", "Manganese", 42, 67], ["P", "var(--mark)", "Phosphorus", 72, 44]].forEach(([k, c, n, lx, ly]) => { p.line(M.CURVES[k].map(([a, b]) => [a * 100, b]), c); p.text(lx, ly, n, c, k === "Si" ? "end" : "start"); }); p.v(s.x); ["Si", "C", "Mn", "P"].forEach((k) => p.dot(s.x, o[k])); },
+  theory: `<p class="eq">[Si] + O₂ → SiO₂<br>[C] + ½O₂ → CO<br>[Fe] + ½O₂ → FeO</p><p>Square brackets mean dissolved in the metal. The order comes from how strongly each element holds oxygen compared with iron, and from how much of it is there. Silica, manganese oxide and iron oxide join the lime to make slag. Carbon monoxide leaves as gas and stirs the bath on its way out.</p><p>Foam needs iron oxide in the slag. A high lance feeds it, a low lance starves it. The guide prices lining wear at $2.50 to $5 a tonne on that basis.</p><p>The curves are read off Figure 6-1 and show normal practice. The lance switch changes foam and wear, not the curves.</p>`,
+  work: (o, s) => [`At ${f0(s.x)}% of the blow, read the silicon curve: <b>${f0(o.Si)}%</b> burned.`, `Hot metal has 0.4% Si, which is 4 kg a tonne, so ${f1(o.Si / 100 * 4)} kg is gone.`, `Carbon: <b>${f0(o.C)}%</b> of 45 kg a tonne is ${f1(o.C / 100 * 45)} kg.`, `Iron lost to slag so far: <b>${f1(o.Fe)} kg</b> a tonne.`],
+  quiz: "The slag has gone flat halfway through and metal is hitting the walls. What do you try first?", qo: [["Raise the lance", 1, "A higher lance makes iron oxide again, and iron oxide brings the foam back."], ["Lower the lance", 0, "That burns iron oxide out of the slag even faster. The foam stays flat and splashing gets worse."], ["Stop adding lime and wait", 0, "Lime is not what the foam is short of. It is short of iron oxide."]] },
+
+{ id: "charge", nav: "The charge", title: "How much iron and scrap make one tonne?", ref: "Guide 10.3 and 10.4, Tables 10-2 and 10-3, p. 26–29",
+  text: "Make 1000 kg of steel at 1650 °C with 0.05% carbon. Hot metal arrives at 1350 °C with 4.5% C and 0.4% Si. Slag must have four times as much lime as silica. Find the hot metal, scrap, lime and oxygen.",
+  ask: "Hot metal arrives 100 °C hotter. What happens to the scrap you can charge?", opts: [["More scrap", 1, "Extra heat has to go somewhere, and cold scrap is where it goes. Try 1450 °C: about 35 kg more."], ["Less scrap", 0, "Set 1450 °C and watch. Hotter metal leaves more spare heat, so more scrap can melt."], ["No change", 0, "Mass alone would allow that. The heat balance does not."]],
+  ctl: [{ k: "T", n: "Hot metal temperature", u: "°C", min: 1050, max: 1800, step: 1, f: f0 }, { k: "Si", n: "Hot metal silicon", u: "%", min: 0.1, max: 0.9, step: 0.05, f: f2 }, { k: "C", n: "Hot metal carbon", u: "%", min: 3.8, max: 4.7, step: 0.1, f: f1 }, { k: "TA", n: "Steel temperature", u: "°C", min: 1600, max: 1700, step: 5, f: f0 }, { k: "PCR", n: "CO burned to CO₂ in the vessel", u: "%", min: 0, max: 0.2, step: 0.01, f: (v) => f0(v * 100) }, { k: "v", n: "Slag basicity, CaO/SiO₂", u: "", min: 2.5, max: 4.5, step: 0.1, f: f1 }, { k: "loss", n: "Heat lost", u: "MJ/t", min: 30, max: 150, step: 5, f: f0 }], start: { ...M.CHARGE0 },
+  run: (s) => M.charge(s), outs: [["hm", "Hot metal", "kg", f0, 1], ["scrap", "Scrap", "kg", f0, 1], ["lime", "Lime", "kg", f1, 0.3], ["o2", "Oxygen", "kg", f1, 0.3], ["slag", "Slag", "kg", f1, 0.3], ["gas", "Off-gas", "kg", f1, 0.3]],
+  make: makeColumns, draw(d, o) { d(o, this.o0); },
+  cause: (o) => o.ok ? null : "No room for scrap at all here. The heat balance asks for less than nothing, so this charge would come out too cold without extra fuel.",
+  caption: "Filled volume is proportional to mass in every column. Blue rings mark the guide's starting case.",
+  theory: `<p class="eq">mass in = mass out<br>heat in + reaction heat = heat out + losses</p><p>Six unknowns need six equations. Four count mass: iron, oxygen, gas, and slag. One fixes lime from silica. The last is heat.</p><p>The heat row does the interesting work. Silicon gives 24.4 MJ for each kilogram burned and carbon to CO about 3.4, both from dissolved oxygen. Scrap takes 1.35 MJ per kilogram to heat and melt. Whatever the reactions release beyond what the steel, slag and losses need, scrap absorbs.</p><p>Letting more CO burn to CO₂ inside the vessel frees far more heat from the same carbon: 16.8 MJ per kilogram.</p>`,
+  work: (o, s) => [`Carbon burned: ${f1(s.C)}% of ${f0(o.hm)} kg, less 0.5 kg left in the steel = <b>${f1(o.Q.C)} kg</b>.`, `Silicon burned: ${f2(s.Si)}% of ${f0(o.hm)} = <b>${f2(o.Q.Si)} kg</b>.`, `Silica formed: ${f2(o.Q.Si)} × 60/28 = ${f1(o.Q.Si * 60 / 28)} kg. Lime at ${f1(s.v)} times that = <b>${f1(o.lime)} kg</b>.`, `Oxygen for C, Si, Mn, P and slag iron: <b>${f1(o.o2)} kg</b>, or ${f0(o.o2m3)} m³ at normal conditions.`, `Scrap that closes the heat balance: <b>${f0(o.scrap)} kg</b>, ${pct(Math.max(0, o.share))} of the metal charged.`],
+  extra: () => { const c = M.charge(M.CHARGE0), p = M.PRINTED, r = M.residual(c, p); return `<div class="note"><h3>Check the printed answer</h3><p>The guide prints a different result. Put its masses back into the six equations and five rows close to within a quarter of a kilogram. The heat row does not: ${f0(-r[5])} MJ a tonne has nowhere to go, enough to finish more than 100 °C too hot.</p><table><thead><tr><th>kg per tonne of steel</th><th>Hot metal</th><th>Scrap</th><th>Lime</th><th>Oxygen</th></tr></thead><tbody><tr><td>Solved here</td><td>${f0(c.hm)}</td><td>${f0(c.scrap)}</td><td>${f1(c.lime)}</td><td>${f1(c.o2)}</td></tr><tr><td>Printed, p. 28</td><td>${p.hm}</td><td>${p.scrap}</td><td>${p.lime}</td><td>${p.o2}</td></tr></tbody></table></div>`; },
+  quiz: "Hot metal silicon doubles from 0.4% to 0.8%. What does the shop see?", qo: [["More slag, more lime and more scrap", 1, "Silica needs lime, so slag nearly doubles. Silicon is also strong fuel, so about 50 kg more scrap melts."], ["More slag, but less scrap", 0, "Slag does grow and takes some heat, but silicon releases much more than that. Try 0.80% above."], ["Only the oxygen changes", 0, "Oxygen moves by about 3 kg. Lime, slag and scrap move far more."]] },
+
+{ id: "freeze", nav: "Scrap and freezing", title: "How much cold scrap before the bath freezes?", ref: "Guide 6.2, 6.2.1 and 8.1.2, p. 6–7 and 14",
+  text: "250 t of hot metal sits in the vessel at 1350 °C. The guide works out what 10 t of scrap does to its carbon. Add the temperature side: each tonne of scrap costs about 5 °C, and the bath must stay above the temperature where it starts to solidify.",
+  ask: "Tip in 40 t of scrap and mix it, before any oxygen. What happens?", opts: [["It melts, a little cooler", 0, "The bath drops about 200 °C but had only about 56 °C to spare."], ["The bath begins to freeze", 1, "It had only about 56 °C to spare and loses about 200 °C."], ["It freezes only if carbon is low", 0, "At 4.5% carbon the bath has its lowest freezing point, and it still is not enough."]],
+  ctl: [{ k: "scrap", n: "Scrap added", u: "t", min: 0, max: 80, step: 1, f: f0 }, { k: "T", n: "Hot metal temperature", u: "°C", min: 1300, max: 1450, step: 10, f: f0 }, { k: "burn", n: "Carbon burned by the blow", u: "%", min: 0, max: 4.4, step: 0.1, f: f1 }], start: { scrap: 10, T: 1350, burn: 0 },
+  run: (s) => { const r = M.scrap(s); r.state = r.margin > 0 ? "liquid" : "freezing"; return r; }, outs: [["mixed", "Carbon after mixing", "%", f2, 0.004], ["C", "Carbon now", "%", f2, 0.004], ["bath", "Bath temperature", "°C", f0, 1], ["liq", "Starts to freeze at", "°C", f0, 1], ["margin", "Safety margin", "°C", f0, 1], ["state", "The bath is"]],
+  live: true, make: (h) => makeShop(h, "105 235 330 300"),
+  draw(d, o, s, c) { d({ clock: c, tilt: 0, lance: s.burn > 0 ? 116 : 236, steel: 0.85 + s.scrap / 300, hotmetal: o.bath < 1450, solid: o.margin <= 0, scrap: s.scrap / 32 * (o.margin <= 0 ? 1 : Math.max(0, 1 - o.margin / 260)), slag: 0.15 + Math.min(0.5, s.burn / 5), foam: s.burn > 0 && o.C > 0.3 ? 0.35 : 0, blow: s.burn > 0, gas: s.burn > 0, flux: false, probe: false, ladle: 0, ladleX: 104, pot: 0, scrapBox: 0, hmLadle: 0, poured: 1 }); },
+  cause: (o, s) => (o.margin <= 0 ? `Freezing: the bath is ${f0(-o.margin)} °C below its freezing line. ` : `Liquid, with ${f0(o.margin)} °C to spare. `) + (s.burn > 0 ? `Burning ${f1(o.burnt)}% carbon added ${f0(o.burnt * 10 * M.PER_TENTH_C)} °C, and lowering the carbon to ${f2(o.C)}% moved the freezing line to ${f0(o.liq)} °C.` : `Scrap took ${f0(5 * s.scrap)} °C out. Now burn some carbon and see what the blow gives back.`),
+  plotT: "The path of the bath", plot: (p, o, s) => { p.axes([0, 5], [800, 2000], "Carbon in the metal, %", "°C", 1, 200); const q = []; for (let c = 0.02; c <= 4.7; c += 0.04) q.push([c, M.liquidus(c)]); p.area(q, 800); p.line(q, "var(--ink)"); p.text(0.9, 1080, "Freezing below this line", "var(--ink)", "start"); const A = [4.5, s.T], B = [o.mixed, o.cooled], C = [o.C, o.bath]; p.line([A, B], "var(--mark)"); p.line([B, C], "var(--hot)"); p.dot(...A); p.dot(...B); p.dot(...C); p.text(o.burnt > 0.3 ? o.C + 0.08 : o.C - 0.1, Math.min(1920, o.bath + 40), "Bath now", "var(--hot)", o.burnt > 0.3 ? "start" : "end"); },
+  theory: `<p class="eq">T<sub>liq</sub> = 1531 − 61.5·%C − 4·%Mn − 14·%Si − 45·%S − 30·%P</p><p>This is the liquidus, the temperature where solid first appears, for 0.5 to 4.4% carbon. Below 0.5% the carbon term is 73.1 from 1537. Carbon lowers it the way salt lowers the freezing point of water.</p><p>So the blow is a race. Burning carbon heats the bath, by about 14 °C for each 0.1%, while raising the freezing line about 6 °C. Heat wins comfortably, which is why scrap melts during the blow and not before it.</p><p>Left out: silicon heat, heat losses and the slag. Large scrap charges are worse in the drawing than in a real vessel, where scrap melts gradually and silicon helps early.</p>`,
+  work: (o, s) => [`Carbon after mixing (eq. 8-3): (${f0(s.scrap)} × 0.05 × 0.95 + 250 × 4.5) ÷ ${f0(250 + s.scrap)} = <b>${f2(o.mixed)}%</b>.${s.scrap === 10 ? " The guide gets 4.33%." : ""}`, `Temperature after mixing: ${f0(s.T)} − 5 × ${f0(s.scrap)} = <b>${f0(o.cooled)} °C</b>.`, `Blow: ${f1(o.burnt)}% carbon × 144 °C per 1% = +${f0(o.burnt * 10 * M.PER_TENTH_C)}, so the bath is at <b>${f0(o.bath)} °C</b>.`, `Liquidus at ${f2(o.C)}% C: <b>${f0(o.liq)} °C</b>. Margin ${minus(f0(o.margin))} °C.`],
+  quiz: "Why must steel be tapped near 1650 °C when hot metal is fine at 1350 °C?", qo: [["Low-carbon steel starts to freeze above 1500 °C", 1, "With the carbon gone the liquidus is about 1520 °C. The rest is margin for pouring and holding."], ["Oxygen only dissolves above 1600 °C", 0, "Oxygen reacts from the first seconds of the blow, at hot metal temperature."], ["The slag needs it to turn basic", 0, "Basicity comes from the lime you add, not from temperature."]] },
+
+{ id: "carbon", nav: "The last carbon", title: "What does the last carbon cost?", ref: "Guide 6.3.3, 6.4 and Table 5-1, p. 4, 8–9",
+  text: "Below about 0.8% carbon the reaction stops being limited by oxygen and starts being limited by how fast carbon can travel through the steel. The guide gives an approximate formula. Choose where to stop.",
+  ask: "Near 0.10% carbon, how much oxygen does removing 0.01% take, compared with near 0.45%?", opts: [["About the same", 0, "That is only true early in the blow. Slide to 0.10% and read the next-step row."], ["Twice as much", 0, "More than that. Slide to 0.10% and read the next-step row."], ["About nine times as much", 1, "Carbon is so thin that most of the oxygen meets iron instead."]],
+  ctl: [{ k: "c", n: "Stop the blow at", u: "% C", min: 0.05, max: 0.8, step: 0.01, f: f2 }, { k: "c", n: "Grade maximum", seg: [[0.45, "Engineering 0.45"], [0.16, "Construction 0.16"], [0.08, "Linepipe 0.08"]] }], start: { c: 0.45 },
+  run: (s) => { const r = M.tail(s.c); return { ...r, iron: 1 - r.share, cost: r.o2 * 0.094 }; }, outs: [["share", "Oxygen reaching carbon", "%", (v) => f0(v * 100), 0.004], ["iron", "Oxygen burning iron", "%", (v) => f0(v * 100), 0.004], ["next", "Oxygen for the next 0.01%", "m³/t", f2, 0.005], ["o2", "Oxygen since 0.8% C", "m³/t", f1, 0.05], ["cost", "Its cost at $0.094/m³", "$/t", f2, 0.005]],
+  make: makeSplitter, draw(d, o) { d(o.share, this.o0.share); }, caption: "Each float sits at its branch's share, 0 to 100%. Blue rings mark 0.45% carbon.",
+  cause: (o) => o.share > 0.5 ? `Carbon still takes ${pct(o.share)} of the oxygen.` : `Only ${pct(o.share)} of the oxygen reaches carbon. The rest makes iron oxide, which costs metal and heats the slag.`,
+  plotT: "Share of oxygen that reaches carbon", plot: (p, o, s) => { p.axes([0, 0.8], [0, 100], "Carbon in the steel, %", "%", 0.2, 25); const q = []; for (let c = 0.01; c <= 0.8; c += 0.01) q.push([c, M.tail(c).share * 100]); p.line(q, "var(--hot)"); p.v(s.c); p.dot(s.c, o.share * 100); },
+  theory: `<p class="eq">Δ%C = V<sub>O₂</sub> ÷ (0.98 + 0.15 ÷ %C²)</p><dl><dt>0.98</dt><dd>m³ of oxygen that would burn 0.1% of carbon in a tonne if none were wasted</dd><dt>0.15 ÷ %C²</dt><dd>the extra that goes to iron. Halve the carbon and it quadruples</dd></dl><p>This is why ultra-low carbon steel, under 0.01%, is not made by blowing alone in practice. A vacuum step after tapping finishes the job.</p><p>Trust the shape more than the number. The formula is approximate and turns very steep below 0.1%, so the slider stops at 0.05%. The whole blow uses only 55 to 60 m³ a tonne.</p>`,
+  work: (o, s) => [`Iron term: 0.15 ÷ ${f2(s.c)}² = <b>${f2(0.15 / s.c ** 2)}</b>.`, `Carbon's share: 0.98 ÷ (0.98 + ${f2(0.15 / s.c ** 2)}) = <b>${pct(o.share)}</b>.`, `Next 0.01% of carbon: (0.98 + ${f2(0.15 / s.c ** 2)}) ÷ 10 = <b>${f2(o.next)} m³</b> a tonne.`, `Adding every step from 0.8% down to ${f2(s.c)}%: <b>${f1(o.o2)} m³</b>. Without iron loss it would be ${f1(o.ideal)}.`],
+  quiz: "A construction heat (0.10 to 0.16% C) is sampled at 0.15% and is hot enough. What now?", qo: [["Tap it", 1, "It is inside the range. Blowing on would burn iron for no gain."], ["Blow to 0.10% to be safe", 0, "That spends several cubic metres a tonne, mostly on iron, and risks landing below 0.10%."], ["Blow to 0.05%, then add carbon back", 0, "It works on paper but costs oxygen, iron and lining, then carbon as well."]] },
+
+{ id: "slag", nav: "Phosphorus and sulfur", title: "Can the slag hold the phosphorus?", ref: "Guide 8.2.1 and 8.2.3, Figure 8-1 and Table 5-1, p. 4, 16–17. Problem written for this lesson from the guide's data.",
+  text: "Hot metal brings 0.08% phosphorus and 0.02% sulfur. Slag and steel share each element out by a partition ratio: its percentage in the slag divided by its percentage in the steel. Start from the 53 kg of slag the charge problem gave.",
+  ask: "You tap 50 °C hotter. What happens to phosphorus in the steel?", opts: [["It rises", 1, "The partition ratio falls by a factor of 1.6, so phosphorus goes back to the metal."], ["It falls", 0, "Heat works against this reaction. Try 1700 °C."], ["No change", 0, "That is close to true for sulfur, not for phosphorus."]],
+  ctl: [{ k: "T", n: "Tapping temperature", u: "°C", min: 1600, max: 1720, step: 5, f: f0 }, { k: "slag", n: "Slag", u: "kg/t", min: 30, max: 110, step: 1, f: f0 }, { k: "Pin", n: "Phosphorus in hot metal", u: "%", min: 0.04, max: 0.15, step: 0.005, f: f3 }, { k: "B", n: "Slag basicity, CaO/SiO₂", u: "", min: 2.5, max: 4.5, step: 0.1, f: f1 }, { k: "Lp", n: "Phosphorus ratio at 1650 °C, from the slag chart", seg: [[50, "50"], [100, "100"], [200, "200"], [300, "300"]] }], start: { T: 1650, slag: 53, Pin: 0.08, B: 4, Lp: 100 },
+  run: (s) => { const r = M.slag(s); return { ...r, p: r.P.pct, s: r.S.pct, pf: r.P.frac, sf: r.S.frac }; }, outs: [["L", "Phosphorus ratio now", "", f0, 0.5], ["p", "Phosphorus in steel", "%", f3, 0.0004], ["pf", "Phosphorus held by slag", "%", (v) => f0(v * 100), 0.004], ["Ls", "Sulfur ratio", "", f1, 0.04], ["s", "Sulfur in steel", "%", f3, 0.0004], ["sf", "Sulfur held by slag", "%", (v) => f0(v * 100), 0.004]],
+  make: makeSettler, draw(d, o, s) { d(o, s.slag); }, caption: "40 blue dots are the phosphorus, 40 white rings the sulfur. The slag layer is drawn thicker than life.",
+  cause: (o) => `Phosphorus is ${f3(o.p)}%. ` + (() => { const ok = Object.values(grades).filter((g) => o.p <= g[2]).map((g) => g[0].toLowerCase()); return ok.length === 4 ? "Clean enough for all four grades, linepipe included." : ok.length ? `Clean enough for ${ok.join(", ")}.` : "Too high for any of the guide's four grades."; })() + ` Sulfur is ${f3(o.s)}%, against a linepipe limit of 0.010%.`,
+  extra: () => `<div class="note"><h3>Limits to beat</h3><table><thead><tr><th>Grade</th><th>Max P, %</th><th>Max S, %</th></tr></thead><tbody>${Object.values(grades).map((g) => `<tr><td>${g[0]}</td><td>${f3(g[2])}</td><td>${f2(g[3])}</td></tr>`).join("")}</tbody></table></div>`,
+  theory: `<p class="eq">L<sub>P</sub> = (%P in slag) ÷ [%P in steel]<br>L<sub>S</sub> = 1.42·B − 0.13·(%FeO) + 0.89</p><p>Phosphorus oxide needs three things: oxygen (iron oxide in the slag), lime to hold it, and a modest temperature. The guide's slag chart runs from about 50 to 300 at 1650 °C, with the best values in a narrow band. Every 50 °C divides the ratio by 1.6.</p><p>Total Materia notes that above a basicity of 2.5, more lime stops helping phosphorus. That is why the basicity slider here moves only sulfur.</p><p>Sulfur leaves metal best when there is little oxygen about, and a converter is the most oxygen-rich place in the plant. Its ratio stays near 4, so sulfur is dealt with <a href="#prep">before the converter</a> or after it.</p><p>The split assumes slag and steel reach equilibrium, 23% FeO in the slag for sulfur, and ignores the 15 to 25% of sulfur that can leave as gas.</p>`,
+  work: (o, s) => [`Phosphorus charged with 820 kg of hot metal: <b>${f2(o.loadP)} kg</b>.`, `Ratio at ${f0(s.T)} °C: ${s.Lp} ÷ 1.6<sup>${minus(f1((s.T - 1650) / 50))}</sup> = <b>${f0(o.L)}</b>.`, `Balance: %P × (1000 + ${f0(o.L)} × ${f0(s.slag)}) ÷ 100 = ${f2(o.loadP)} kg.`, `So the steel holds <b>${f3(o.p)}%</b> and the slag keeps ${pct(o.pf)}.`, `Sulfur ratio: 1.42 × ${f1(s.B)} − 0.13 × 23.2 + 0.89 = <b>${f1(o.Ls)}</b>, which leaves ${f3(o.s)}% in the steel.`],
+  quiz: "Slag slips into the ladle during tapping and the steel is then deoxidized. What happens to phosphorus?", qo: [["Some returns to the steel", 1, "Once oxygen is taken away the slag can no longer hold it. This is phosphorus reversion, and it is why slag stoppers are used."], ["It stays locked in the slag", 0, "The slag only holds it while it is oxidizing. Deoxidizing removes that condition."], ["It leaves as gas", 0, "Phosphorus does not leave as gas here. It moves between slag and metal."]] },
+
+{ id: "heat-up", nav: "Reheating", title: "How far does a kilogram of aluminium heat the steel?", ref: "Guide 9.3.3, Tables 9-1 to 9-3, p. 22–23",
+  text: "The steel is at 1620 °C and that is too cold. Burn 1 kg of aluminium in each tonne, under 20 kg of slag. The rise depends on where the oxygen comes from.",
+  ask: "Which oxygen gives the most heat?", opts: [["Fresh oxygen gas", 1, "Nothing has to be spent first to set the oxygen free."], ["Oxygen already dissolved in the steel", 0, "It gives less: the heat from dissolving that oxygen was released earlier."], ["Oxygen taken from iron oxide in the slag", 0, "It gives the least: heat is spent breaking up the iron oxide."]],
+  ctl: [{ k: "src", n: "Oxygen from", seg: [["gas", "Gas"], ["bath", "Dissolved"], ["slag", "Slag"]] }, { k: "kg", n: "Aluminium", u: "kg/t", min: 0, max: 3, step: 0.25, f: f2 }, { k: "slag", n: "Slag", u: "kg/t", min: 5, max: 40, step: 1, f: f0 }, { k: "T", n: "Steel before", u: "°C", min: 1580, max: 1660, step: 5, f: f0 }], start: { src: "gas", kg: 1, slag: 20, T: 1620 },
+  run: (s) => M.alu(s), outs: [["dT", "Temperature rise", "°C", f1, 0.05], ["end", "Steel after", "°C", f0, 0.5], ["net", "Useful heat per kg Al", "MJ", f1, 0.05], ["o2", "Oxygen used", "kg/t", f2, 0.005], ["al2o3", "Alumina formed", "kg/t", f2, 0.005]],
+  make: makeAlu, draw(d, o, s) { d(o, s); }, caption: "Each bar is 0.25 kg of aluminium for a tonne of steel. The blue ring marks the temperature before.",
+  cause: (o, s) => ({ gas: "Fresh gas: all 27.4 MJ per kilogram stays in the heat.", bath: "Dissolved oxygen: 5.0 MJ per kilogram is missing, because that heat was released when the oxygen dissolved.", slag: "Oxygen from slag: 12.7 MJ per kilogram is missing. Part goes to breaking up iron oxide, though the iron comes back to the steel." }[s.src]) + ` The steel ends at ${f0(o.end)} °C.`,
+  theory: `<p class="eq">ΔT = heat released ÷ (0.82·steel + 2.04·slag)</p><dl><dt>0.82</dt><dd>MJ to warm a tonne of steel by 1 °C</dd><dt>2.04</dt><dd>MJ to warm a tonne of slag by 1 °C, more than twice as much</dd></dl><p>Only the start and finish of a reaction matter for its heat, not the route. So you can bring aluminium and oxygen to steel temperature first, then react them, and add the two. The three oxygen sources end in the same alumina but start from different places.</p><p>Heat losses are neglected, as in the guide.</p>`,
+  work: (o, s) => [`Heat and dissolve 1 kg Al and 0.89 kg O₂: <b>${minus(f2(o.h1))} MJ</b>.`, `React them: <b>−22.32 MJ</b>. Together ${f2(o.total)} MJ released.`, s.src === "gas" ? "Oxygen arrives as gas, so nothing is deducted." : s.src === "bath" ? "Deduct 5.62 × 0.89 = 5.00 MJ for oxygen already dissolved." : "Deduct (5.62 + 8.70) × 0.89 = 12.74 MJ to take oxygen out of iron oxide.", `Heat capacity: 0.82 + 2.04 × ${f3(s.slag / 1000)} = ${f3(o.cap)} MJ per °C.`, `Rise: ${f2(s.kg)} × ${f2(o.net)} ÷ ${f3(o.cap)} = <b>${f1(o.dT)} °C</b>.${s.kg === 1 && s.slag === 20 && s.T === 1620 ? ` The guide gets ${{ gas: "31.9", bath: "26.1", slag: "17.1" }[s.src]} °C.` : ""}`],
+  quiz: "You need +48 °C with oxygen gas and 20 kg of slag. About how much aluminium per tonne?", qo: [["1.5 kg", 1, "One kilogram gives 31.9 °C, so 48 ÷ 31.9 is 1.5."], ["2.8 kg", 0, "That would be right if the oxygen came from the slag, at 17.1 °C per kilogram."], ["0.7 kg", 0, "The division is upside down. Each kilogram gives 31.9 °C."]] }];
+
+// ---------- plots ----------
+function plotter(svg) {
+  const W = svg.clientWidth || 600, H = 280, m = { l: 48, r: 16, t: 24, b: 42 }; let X, Y; const o = [];
+  return { axes(x, y, xn, yn, xs, ys) { X = (v) => m.l + (v - x[0]) / (x[1] - x[0]) * (W - m.l - m.r); Y = (v) => H - m.b - (v - y[0]) / (y[1] - y[0]) * (H - m.t - m.b);
+      for (let v = y[0]; v <= y[1] + 1e-9; v += ys) o.push(`<path d="M${m.l} ${Y(v)}H${W - m.r}" stroke="var(--rule)" stroke-width="${v === y[0] ? 1.5 : 0.6}"/><text x="${m.l - 7}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`);
+      for (let v = x[0]; v <= x[1] + 1e-9; v += xs) o.push(`<text x="${X(v)}" y="${H - m.b + 19}" text-anchor="${Array.isArray(xn) ? (v === x[0] ? "start" : v === x[1] ? "end" : "middle") : "middle"}">${Array.isArray(xn) ? xn[v] : +v.toFixed(2)}</text>`);
+      o.push(`<text x="${(W + m.l) / 2}" y="${H - 4}" text-anchor="middle">${Array.isArray(xn) ? "" : xn}</text><text x="4" y="13">${yn}</text>`); },
+    line(p, c) { o.push(`<path d="M${p.map(([a, b]) => X(a).toFixed(1) + " " + Y(b).toFixed(1)).join("L")}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`); },
+    area(p, b) { o.push(`<path d="M${X(p[0][0])} ${Y(b)}L${p.map(([a, q]) => X(a).toFixed(1) + " " + Y(q).toFixed(1)).join("L")}L${X(p[p.length - 1][0])} ${Y(b)}Z" fill="var(--rule)" opacity=".35"/>`); },
+    v(x) { o.push(`<path d="M${X(x)} ${m.t}V${H - m.b}" stroke="var(--ink)" stroke-width="1"/>`); }, dot(x, y) { o.push(`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`); },
+    text(x, y, t, c, a = "start") { o.push(`<text x="${X(x)}" y="${Y(y)}" text-anchor="${a}" style="fill:${c};font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px">${t}</text>`); }, done() { svg.innerHTML = o.join(""); } };
+}
+
+const unit = (u) => !u ? "" : u[0] === "%" ? u : " " + u;
+// ---------- wiring ----------
+const ctlHtml = (p, c, j) => c.seg ? `<span class="lbl" id="${p.id}-l${j}">${c.n}</span><div class="seg" role="group" aria-labelledby="${p.id}-l${j}">${c.seg.map(([v, t]) => `<button data-k="${c.k}" data-v="${v}">${t}</button>`).join("")}</div>` : `<label for="${p.id}-${c.k}"><span>${c.n}</span><output id="${p.id}-${c.k}-o"></output></label><input type="range" id="${p.id}-${c.k}" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step}">`;
+const optsHtml = (o, q) => o.map(([t], i) => `<button class="opt" data-q="${q}" data-i="${i}">${t}</button>`).join("");
+const plotHtml = (p) => p.plot ? `<div class="plot"><h3>${p.plotT}</h3><svg role="img" aria-label="${p.plotT}"></svg></div>` : "";
+$("#main").innerHTML = PROBS.map((p) => `<section class="prob" id="${p.id}"><div class="wrap"><h2>${p.title}</h2><p class="ref">${p.ref}</p><p>${p.text}</p>${p.route ? `<ol class="route">${p.route.map((t, i) => `<li${i === 1 ? ' aria-current="step"' : ""}>${t}</li>`).join("")}</ol>` : ""}
+<div class="predict"><p>Predict first: ${p.ask}</p><div class="opts">${optsHtml(p.opts, "p")}</div><p class="fb" aria-live="polite" style="font-weight:400"></p></div>
+<div class="bench"><div class="left"><div class="fig"></div><p class="cause" aria-live="polite"></p>${p.live ? "" : plotHtml(p)}${p.extra ? p.extra() : ""}</div><div class="ctl">${p.ctl.map((c, j) => ctlHtml(p, c, j)).join("")}<table class="outs"><thead><tr><th>Result</th><th>Now</th><th>vs start</th></tr></thead><tbody></tbody></table><button class="btn reset" style="margin-top:14px">Reset to the starting case</button>${p.live ? plotHtml(p) : ""}</div></div>${p.caption ? `<p class="ref" style="margin-top:8px">${p.caption}</p>` : ""}
+<div class="learn"><div><h3>Why it happens</h3>${p.theory}</div><div><h3>Work it through</h3><ol class="work"></ol></div></div>
+<div class="quiz"><h3 style="margin-bottom:8px">Check yourself</h3><p>${p.quiz}</p>${optsHtml(p.qo, "q")}<p class="fb" aria-live="polite" style="font-weight:400"></p></div></div></section>`).join("");
+$("#nav").innerHTML = `<a href="#heat">One heat</a>` + PROBS.map((p) => `<a href="#${p.id}">${p.nav}</a>`).join("") + `<a href="#notes">Notes</a>`;
+PROBS.forEach((p) => {
+  const el = $("#" + p.id); p.el = el; p.s = { ...p.start }; p.o0 = p.run(p.start); p.d = p.make($(".fig", el)); p.svg = $(".plot svg", el);
+  p.paint = () => p.draw(p.d, p.o, p.s, cl);
+  p.plotNow = () => { if (p.plot) { const q = plotter(p.svg); p.plot(q, p.o, p.s); q.done(); } };
+  p.update = () => {
+    const o = p.o = p.run(p.s);
+    p.ctl.forEach((c) => { if (c.seg) $$(`.seg [data-k="${c.k}"]`, el).forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === String(p.s[c.k]))); else { const i = $(`#${p.id}-${c.k}`), t = c.f(p.s[c.k]) + unit(c.u); i.value = p.s[c.k]; $(`#${p.id}-${c.k}-o`).textContent = t; i.setAttribute("aria-valuetext", t); } });
+    const moved = [];
+    $(".outs tbody", el).innerHTML = p.outs.map(([k, n, u, f, tol]) => { const v = o[k], b = p.o0[k]; let ch = "same"; if (f) { const d = v - b; if (Math.abs(d) > (tol ?? 0.5)) { ch = (d > 0 ? "+" : "−") + f(Math.abs(d)); moved.push([n.toLowerCase(), d > 0]); } } else if (v !== b) ch = "was " + b; return `<tr><td>${n}</td><td>${f ? minus(f(v)) : v}${unit(u)}</td><td>${ch}</td></tr>`; }).join("");
+    const own = p.cause(o, p.s), g = (up) => moved.filter((m) => m[1] === up).map((m) => m[0]).join(", ");
+    $(".cause", el).textContent = own || (moved.length ? "Compared with the start: " + [g(true) && g(true) + " up", g(false) && g(false) + " down"].filter(Boolean).join("; ") + "." : "This is the guide's case. Move one control and watch which columns follow.");
+    $(".work", el).innerHTML = p.work(o, p.s).map((t) => `<li>${t}</li>`).join("");
+    p.paint(); p.plotNow();
+  };
+  el.addEventListener("input", (e) => { if (e.target.dataset.k) { p.s[e.target.dataset.k] = +e.target.value; p.update(); } });
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.send) { const c = PROBS.find((q) => q.id === "charge"); c.s = { ...c.start, Si: p.o.Si, P: p.o.P, T: Math.round(Math.max(1050, Math.min(1800, p.o.T))) }; c.update(); c.el.scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); }
+    else if (b.classList.contains("reset")) { p.s = { ...p.start }; p.update(); }
+    else if (b.dataset.k) { const v = b.dataset.v; p.s[b.dataset.k] = isNaN(v) ? v : +v; p.update(); }
+    else if (b.dataset.q) { const set = b.dataset.q === "p" ? p.opts : p.qo, r = set[b.dataset.i], box = b.closest(".predict,.quiz"); b.dataset.r = r[1] ? "y" : "n"; $(".fb", box).textContent = (r[1] ? "Right. " : "Not quite. ") + r[2]; }
+  });
+});
+const boot = (saved) => { if (saved?.t != null) { time.value = saved.t; PROBS.forEach((p) => { if (saved.p?.[p.id]) p.s = { ...p.start, ...saved.p[p.id] }; }); } PROBS.forEach((p) => p.update()); showHeat(); };
+window.claude?.hot?.snapshot?.(() => ({ t: time.value, p: Object.fromEntries(PROBS.map((p) => [p.id, p.s])) }));
+window.claude?.hot?.ready ? (boot(), window.claude.hot.ready((d) => boot(d ?? {}))) : boot(window.claude?.hot?.data ?? {});
+// one loop: runs only while something that moves is on screen
+let raf = 0; const seen = new Set();
+function tick(now) { raf = 0; const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; if (last && now - last < 30) { raf = requestAnimationFrame(tick); return; } last = now; cl += dt;
+  if (seen.has("heat")) { if (playing) { time.value = Math.min(45, +time.value + dt * 1.1); if (+time.value >= 45) setPlay(false); } showHeat(); }
+  PROBS.forEach((p) => { if (p.live && seen.has(p.id)) p.paint(); });
+  kick(); }
+function kick() { const need = seen.has("heat") ? playing || !still.matches : !still.matches && seen.size > 0; if (need && !raf) raf = requestAnimationFrame(tick); if (!need) last = 0; }
+const io = new IntersectionObserver((es) => { es.forEach((e) => { const k = e.target.dataset.live; e.isIntersecting ? seen.add(k) : seen.delete(k); }); kick(); });
+$("#f1").dataset.live = "heat"; io.observe($("#f1")); PROBS.filter((p) => p.live).forEach((p) => { const f = $(".fig", p.el); f.dataset.live = p.id; io.observe(f); });
+const ro = new ResizeObserver(() => PROBS.forEach((p) => p.plotNow())); ro.observe($("#main"));
+
+}</script></body></html>
