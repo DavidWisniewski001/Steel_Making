@@ -1,0 +1,21 @@
+{
+  "name": "iso42001",
+  "description": "ISO 42001 AI Management System (AIMS) advisor — gap analysis, AI risk assessment, AI system impact assessment (AISIA), Annex A control guidance, SoA generation, policy writing, and certification readiness for ISO/IEC 42001:2023.",
+  "version": "1.0.0",
+  "author": {
+    "name": "David Wisniewski"
+  },
+  "homepage": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "repository": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "license": "MIT",
+  "keywords": [
+    "iso42001",
+    "ai-management-system",
+    "aims",
+    "responsible-ai",
+    "ai-governance",
+    "ai-risk",
+    "aisia",
+    "grc"
+  ]
+}

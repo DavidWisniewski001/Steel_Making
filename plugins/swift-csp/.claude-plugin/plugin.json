@@ -1,0 +1,21 @@
+{
+  "name": "swift-csp",
+  "description": "Expert SWIFT Customer Security Programme (CSP) advisor — CSCF v2026 gap assessments, mandatory vs advisory controls, architecture type scoping (A1/A2/A3/A4/B), KYC-SA attestation, MFA and access control implementation, log monitoring, and incident response for the global banking network.",
+  "version": "1.0.0",
+  "author": {
+    "name": "David Wisniewski"
+  },
+  "homepage": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "repository": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "license": "MIT",
+  "keywords": [
+    "swift",
+    "csp",
+    "cscf",
+    "swift-security",
+    "kyc-sa",
+    "payment-security",
+    "grc",
+    "v2026"
+  ]
+}

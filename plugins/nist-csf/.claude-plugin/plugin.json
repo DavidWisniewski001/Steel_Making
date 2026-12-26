@@ -1,0 +1,22 @@
+{
+  "name": "nist-csf",
+  "description": "NIST Cybersecurity Framework (CSF 2.0 and 1.1) advisor — gap assessments, organisational profiles, implementation tiers, roadmaps, cross-framework mapping, and cybersecurity policy generation.",
+  "version": "1.0.0",
+  "author": {
+    "name": "David Wisniewski"
+  },
+  "homepage": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "repository": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "license": "MIT",
+  "keywords": [
+    "nist-csf",
+    "cybersecurity-framework",
+    "csf20",
+    "risk-management",
+    "cybersecurity",
+    "grc",
+    "gap-assessment",
+    "profiles",
+    "tiers"
+  ]
+}

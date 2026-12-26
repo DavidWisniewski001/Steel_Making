@@ -1,0 +1,22 @@
+{
+  "name": "ism",
+  "description": "Expert Australian Information Security Manual (ISM) advisor for Australian government entities, contractors and supply chains. Gap analysis, system authorisation, IRAP preparation, control scoping, and ASD compliance guidance.",
+  "version": "1.0.0",
+  "author": {
+    "name": "David Wisniewski"
+  },
+  "homepage": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "repository": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "license": "MIT",
+  "keywords": [
+    "ism",
+    "australian-government",
+    "asd",
+    "irap",
+    "cybersecurity",
+    "compliance",
+    "grc",
+    "protected",
+    "essential-eight"
+  ]
+}

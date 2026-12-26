@@ -1,0 +1,20 @@
+{
+  "name": "ear",
+  "description": "EAR (Export Administration Regulations) compliance advisor — ECCN classification across all 10 CCL categories, EAR99 determination, EAR vs ITAR jurisdiction via Order of Review, licence requirement analysis using the Commerce Country Chart, all 14 licence exceptions (LVS, GBS, CIV, ENC, TMP, GOV, TSU, and more), restricted party screening (Entity List, Denied Persons, Unverified List, OFAC SDN), deemed exports, FDPR, VSD process, and 7-element Export Compliance Programme design. Use for any dual-use export control or BIS compliance question.",
+  "version": "1.0.0",
+  "author": {
+    "name": "David Wisniewski"
+  },
+  "homepage": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "repository": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "license": "MIT",
+  "keywords": [
+    "ear",
+    "export-controls",
+    "eccn",
+    "bis",
+    "dual-use",
+    "export-compliance",
+    "grc"
+  ]
+}

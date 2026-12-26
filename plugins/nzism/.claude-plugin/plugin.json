@@ -1,0 +1,23 @@
+{
+  "name": "nzism",
+  "description": "Expert New Zealand Information Security Manual (NZISM) advisor for NZ government agencies. Gap analysis, system certification & accreditation, classification framework guidance, control implementation, and GCSB/NCSC NZ compliance.",
+  "version": "1.0.0",
+  "author": {
+    "name": "David Wisniewski"
+  },
+  "homepage": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "repository": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "license": "MIT",
+  "keywords": [
+    "nzism",
+    "new-zealand",
+    "gcsb",
+    "ncsc-nz",
+    "government-security",
+    "cybersecurity",
+    "compliance",
+    "grc",
+    "certification-accreditation",
+    "classification"
+  ]
+}

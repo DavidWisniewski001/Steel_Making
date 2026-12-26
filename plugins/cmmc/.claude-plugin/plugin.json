@@ -1,0 +1,22 @@
+{
+  "name": "cmmc",
+  "description": "Expert CMMC 2.0 compliance advisor for US defense contractors — gap analysis, SSP drafting, POA&M management, SPRS scoring, CUI scoping, and C3PAO assessment readiness for Level 1, 2, and 3.",
+  "version": "1.0.0",
+  "author": {
+    "name": "David Wisniewski"
+  },
+  "homepage": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "repository": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "license": "MIT",
+  "keywords": [
+    "cmmc",
+    "nist-800-171",
+    "defense",
+    "dib",
+    "cui",
+    "compliance",
+    "grc",
+    "dfars",
+    "c3pao"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "iso27701",
+  "description": "ISO 27701 Privacy Information Management System (PIMS) advisor — gap analysis, PIMS implementation, Annex A control guidance (A.1 controller, A.2 processor, A.3 security), SoA generation, privacy risk assessment, GDPR alignment, 2019→2025 transition, and certification readiness.",
+  "version": "1.0.0",
+  "author": {
+    "name": "David Wisniewski"
+  },
+  "homepage": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "repository": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "license": "MIT",
+  "keywords": [
+    "iso27701",
+    "pims",
+    "privacy",
+    "pii",
+    "gdpr",
+    "data-protection",
+    "privacy-by-design",
+    "grc"
+  ]
+}

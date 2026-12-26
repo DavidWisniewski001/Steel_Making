@@ -1,0 +1,24 @@
+{
+  "name": "fedramp",
+  "description": "End-to-end FedRAMP authorization guidance — readiness assessments, SSP narratives, POA&M management, NIST 800-53 Rev 5 control mapping, and ConMon support.",
+  "version": "1.0.0",
+  "author": {
+    "name": "David Wisniewski"
+  },
+  "homepage": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "repository": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "license": "MIT",
+  "keywords": [
+    "fedramp",
+    "nist",
+    "ato",
+    "ssp",
+    "poam",
+    "federal",
+    "cloud-security",
+    "grc",
+    "cr26",
+    "fedramp-20x",
+    "oscal"
+  ]
+}

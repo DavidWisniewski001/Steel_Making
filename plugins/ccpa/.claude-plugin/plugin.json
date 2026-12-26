@@ -1,0 +1,22 @@
+{
+  "name": "ccpa",
+  "description": "California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA) compliance advisor — business threshold analysis, consumer rights fulfillment, privacy notice drafting, service provider classification, sensitive personal information (SPI) handling, opt-out mechanisms (including GPC), CPPA enforcement, penalty exposure, and GDPR alignment.",
+  "version": "1.0.0",
+  "author": {
+    "name": "David Wisniewski"
+  },
+  "homepage": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "repository": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "license": "MIT",
+  "keywords": [
+    "ccpa",
+    "cpra",
+    "california-privacy",
+    "consumer-rights",
+    "do-not-sell",
+    "sensitive-personal-information",
+    "cppa",
+    "admt",
+    "grc"
+  ]
+}

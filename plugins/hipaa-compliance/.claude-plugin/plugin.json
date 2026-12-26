@@ -1,0 +1,20 @@
+{
+  "name": "hipaa-compliance",
+  "description": "HIPAA compliance advisor covering Privacy Rule, Security Rule, and Breach Notification — document generation, technical safeguards for cloud, and breach response.",
+  "version": "1.0.0",
+  "author": {
+    "name": "David Wisniewski"
+  },
+  "homepage": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "repository": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "license": "MIT",
+  "keywords": [
+    "hipaa",
+    "phi",
+    "healthcare",
+    "baa",
+    "privacy-rule",
+    "security-rule",
+    "grc"
+  ]
+}

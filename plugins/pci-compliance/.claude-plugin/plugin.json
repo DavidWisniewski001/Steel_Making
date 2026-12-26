@@ -1,0 +1,21 @@
+{
+  "name": "pci-compliance",
+  "description": "PCI DSS v4.0.1 compliance advisor — CDE scoping, SAQ selection, gap assessments, control implementation guidance, QSA audit preparation, and remediation planning.",
+  "version": "1.0.0",
+  "author": {
+    "name": "David Wisniewski"
+  },
+  "homepage": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "repository": "https://github.com/DavidWisniewski001/GRC_Compliance",
+  "license": "MIT",
+  "keywords": [
+    "pci-dss",
+    "pci-compliance",
+    "payment-security",
+    "cardholder-data",
+    "cde",
+    "saq",
+    "qsa",
+    "grc"
+  ]
+}
